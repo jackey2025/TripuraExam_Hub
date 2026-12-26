@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripuraExam Hub — All Tripura State, SSC, Railways & Banking Prep</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter + Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Bengali', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0f172a',
+                        royal: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        emeraldBrand: '#059669'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        .bengali-font { font-family: 'Noto Sans Bengali', 'Inter', sans-serif; }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 36s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Hide scrollbar for horizontal pill lists */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-royal-100 selection:text-royal-700">
+
+    <!-- ==================== STICKY TOP HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <button onclick="switchTab('dashboard')" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy to-royal-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-navy leading-none">
+                        TripuraExam <span class="text-royal-600">Hub</span>
+                    </h1>
+                    <p class="text-[10px] sm:text-[11px] font-medium text-slate-500 mt-0.5">State • SSC • Railways • Banking</p>
+                </div>
+            </button>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+                <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+                    <i class="fa-solid fa-house mr-1.5"></i><span data-i18n="nav_home">Home</span>
+                </button>
+                <button onclick="switchTab('exams')" data-tab="exams" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i><span data-i18n="nav_exams">All Exams</span>
+                </button>
+                <button onclick="switchTab('resources')" data-tab="resources" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+                    <i class="fa-solid fa-book-bookmark mr-1.5"></i><span data-i18n="nav_resources">Resources & PYQs</span>
+                </button>
+                <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+                    <i class="fa-solid fa-bolt mr-1.5"></i><span data-i18n="nav_quiz">Mock Quiz</span>
+                </button>
+                <button onclick="switchTab('tools')" data-tab="tools" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors">
+                    <i class="fa-solid fa-screwdriver-wrench mr-1.5"></i><span data-i18n="nav_tools">Free Tools</span>
+                </button>
+            </nav>
+
+            <!-- Right Controls: Global Language Toggle + Streak -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Global Bilingual Toggle -->
+                <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200" title="Switch Language (English / বাংলা)">
+                    <button id="global-en-btn" onclick="setGlobalLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-royal-600 text-white shadow-sm">EN</button>
+                    <button id="global-bn-btn" onclick="setGlobalLanguage('bn')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy bengali-font">বাংলা</button>
+                </div>
+
+                <!-- Streak Pill -->
+                <div class="hidden sm:flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 px-3 py-1.5 rounded-full text-xs font-bold" title="Daily Study Streak">
+                    <i class="fa-solid fa-fire text-amber-500"></i>
+                    <span id="header-streak">0</span>d
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-24 lg:pb-12">
+
+        <!-- ==================== TAB 1: HOME / DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy via-slate-900 to-royal-700 text-white p-6 sm:p-9 shadow-lg">
+                <div class="relative z-10 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs font-semibold text-blue-100 mb-3">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span data-i18n="hero_badge">100% Free • Ad-Free • Built for Tripura Aspirants</span>
+                    </div>
+                    <h2 data-i18n="hero_title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Free Platform for Every Tripura State & Central Govt Exam
+                    </h2>
+                    <p data-i18n="hero_sub" class="mt-3 text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+                        Syllabus, PYQs, Study notes, Bilingual mock quizzes, and Form-fillup tools for TPSC, Industries & Commerce, JRBT, TRBT, High Court, Police, SSC, Railways & Banking.
+                    </p>
+
+                    <!-- Global Live Search Bar -->
+                    <div class="mt-5 max-w-xl relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="global-search-input" oninput="handleGlobalSearch()"
+                            placeholder="Search any exam or resource (e.g., Industries, SSC CGL, NTPC, TGB, TPSC)..."
+                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium shadow-md focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <!-- Live Search Dropdown -->
+                        <div id="global-search-results" class="hidden absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl shadow-2xl border border-slate-200 max-h-72 overflow-y-auto z-30 divide-y divide-slate-100 text-slate-800"></div>
+                    </div>
+
+                    <!-- Quick Category Pills with Dynamic Counts -->
+                    <div class="mt-5 flex flex-wrap gap-2" id="hero-category-pills">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+                <i class="fa-solid fa-landmark-dome absolute -right-8 -bottom-10 text-[210px] text-white/5 pointer-events-none"></i>
+            </div>
+
+            <!-- Live Alerts Ticker -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm flex items-center gap-3 overflow-hidden">
+                <span class="shrink-0 bg-rose-600 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <i class="fa-solid fa-bullhorn"></i> Alerts
+                </span>
+                <div class="overflow-hidden relative flex-1">
+                    <div class="ticker-track text-xs sm:text-sm font-medium text-slate-700 gap-10">
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> <strong>TPSC ATO (IT) & Combined:</strong> Updated Prelims/Mains syllabus & PYQs live in Exam Hub</span>
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-royal-600"></span> <strong>Tripura Industries & Commerce:</strong> Extension Officer & Field Assistant prep plan available</span>
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span> <strong>SSC CGL / CHSL / MTS:</strong> Free Photo & Signature KB Resizer (20–50 KB) ready in Tools</span>
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-500"></span> <strong>RRB NTPC & Group D (Guwahati Zone):</strong> General Science notes & mock track live</span>
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500"></span> <strong>IBPS RRB (Tripura Gramin Bank):</strong> Local language Bengali/Kokborok & Banking quiz ready</span>
+                        <!-- Duplicate for seamless scroll -->
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> <strong>TPSC ATO (IT) & Combined:</strong> Updated Prelims/Mains syllabus & PYQs live in Exam Hub</span>
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-royal-600"></span> <strong>Tripura Industries & Commerce:</strong> Extension Officer & Field Assistant prep plan available</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Calendar / Featured Alerts Cards -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 data-i18n="sec_alerts" class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Latest Alerts & Exam Tracker</h3>
+                    <button onclick="switchTab('exams')" class="text-xs font-bold text-royal-600 hover:underline">View All 28+ Exams →</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div onclick="openExamModal('tpsc_combined')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase">Tripura State</span>
+                            <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 text-[10px] font-bold">Hot</span>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm">TPSC Combined & ATO (IT)</h4>
+                        <p class="text-xs text-slate-500 mt-1">TCS/TPS, Misc & IT posts. Check syllabus & PRTC norms.</p>
+                    </div>
+                    <div onclick="openExamModal('ind_eo')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-200 hover:border-emerald-500 hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase">Dept Exam</span>
+                            <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">State</span>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm">Industries & Commerce Dept.</h4>
+                        <p class="text-xs text-slate-500 mt-1">Extension Officer, Field Asst & Store Keeper resources.</p>
+                    </div>
+                    <div onclick="openExamModal('ssc_cgl')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-200 hover:border-royal-600 hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded-md bg-royal-50 text-royal-700 text-[10px] font-bold uppercase">Central • SSC</span>
+                            <span class="px-2 py-0.5 rounded-md bg-blue-50 text-royal-600 text-[10px] font-bold">Annual</span>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm">SSC CGL, CHSL & MTS</h4>
+                        <p class="text-xs text-slate-500 mt-1">Agartala exam center available. Quant & Typing prep.</p>
+                    </div>
+                    <div onclick="openExamModal('ibps_rrb')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-200 hover:border-royal-600 hover:shadow-md transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[10px] font-bold uppercase">Banking • TGB</span>
+                            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold">Local</span>
+                        </div>
+                        <h4 class="font-bold text-navy text-sm">IBPS RRB (Tripura Gramin Bank)</h4>
+                        <p class="text-xs text-slate-500 mt-1">Officer Scale-I & Office Assistant in Tripura branches.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Local Study Progress Strip -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 data-i18n="sec_progress" class="text-sm font-extrabold uppercase tracking-wider text-slate-500">Your Study Progress (Saved Locally)</h3>
+                    <button onclick="resetUserStats()" class="text-xs text-slate-400 hover:text-rose-600 font-semibold transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Reset
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-royal-50 text-royal-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500">Quizzes Done</p>
+                            <p id="stat-quizzes" class="text-xl font-extrabold text-navy">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-trophy"></i></div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500">Best Score</p>
+                            <p id="stat-best" class="text-xl font-extrabold text-navy">0/6</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-bullseye"></i></div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500">Accuracy</p>
+                            <p id="stat-accuracy" class="text-xl font-extrabold text-navy">0%</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-fire"></i></div>
+                        <div>
+                            <p class="text-xs font-medium text-slate-500">Study Streak</p>
+                            <p id="stat-streak" class="text-xl font-extrabold text-navy">0 Days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: ALL EXAMS DIRECTORY ==================== -->
+        <section id="tab-exams" class="tab-section hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h2 data-i18n="exams_title" class="text-2xl font-extrabold text-navy">All Exams Directory (28+ Exams)</h2>
+                    <p data-i18n="exams_sub" class="text-sm text-slate-500 mt-1">Every big & small Tripura State exam plus SSC, Railways (RRB), and Banking with full syllabi & prep plans.</p>
+                </div>
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="exam-dir-search" oninput="renderExamsDirectory()" placeholder="Filter exams by name..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                </div>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="exam-category-tabs">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Exam Cards Grid -->
+            <div id="exam-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: STUDY RESOURCES & PYQ VAULT ==================== -->
+        <section id="tab-resources" class="tab-section hidden space-y-5">
+            <div>
+                <h2 data-i18n="res_title" class="text-2xl font-extrabold text-navy">Study Resources, PYQs & Official Portals</h2>
+                <p data-i18n="res_sub" class="text-sm text-slate-500 mt-1">Read in-browser, download rich study sheets & formula guides, or jump straight to verified official portals.</p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="res-search" oninput="renderResources()" placeholder="Search PYQs, formulas, Tripura GK, Banking, Railways..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                </div>
+                <select id="res-filter-cat" onchange="renderResources()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    <option value="ALL">All Categories</option>
+                    <option value="Tripura State & GK">Tripura State & GK</option>
+                    <option value="Industries & Dept">Industries & Dept</option>
+                    <option value="SSC">SSC</option>
+                    <option value="Railways">Railways</option>
+                    <option value="Banking">Banking</option>
+                </select>
+                <select id="res-filter-type" onchange="renderResources()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    <option value="ALL">All Resource Types</option>
+                    <option value="PYQ Papers">PYQ Papers</option>
+                    <option value="Study Notes & Formula Sheets">Study Notes & Formula Sheets</option>
+                    <option value="Booklists & Free Links">Booklists & Free Links</option>
+                    <option value="Official Portals">Official Portals</option>
+                </select>
+            </div>
+
+            <!-- Resource Cards Grid -->
+            <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: MOCK QUIZ ARENA ==================== -->
+        <section id="tab-quiz" class="tab-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div>
+                    <h2 data-i18n="quiz_title" class="text-xl font-extrabold text-navy">Bilingual Mock Quiz Arena</h2>
+                    <p data-i18n="quiz_sub" class="text-xs sm:text-sm text-slate-500">Choose your exam track • Instant English / বাংলা toggle • Detailed Explanations</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold self-start sm:self-auto">
+                    <i class="fa-solid fa-language"></i> Switch EN / বাংলা anytime in header
+                </span>
+            </div>
+
+            <!-- Track Selection Screen -->
+            <div id="quiz-track-screen" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- Active Quiz Screen -->
+            <div id="quiz-active-screen" class="hidden space-y-4 max-w-3xl mx-auto">
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between text-sm font-bold">
+                        <div class="flex items-center gap-2">
+                            <button onclick="exitQuizToTracks()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600"><i class="fa-solid fa-arrow-left mr-1"></i>Tracks</button>
+                            <span class="text-navy">Q <span id="q-current-num" class="text-royal-600">1</span> / <span id="q-total-num">6</span></span>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-xs font-extrabold">
+                            <i class="fa-regular fa-clock"></i> <span id="quiz-timer">04:00</span>
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-royal-600 h-full rounded-full transition-all duration-300" style="width: 16%"></div>
+                    </div>
+                    <div id="quiz-palette" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-sm">
+                    <span id="q-category-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-royal-50 text-royal-700 text-[11px] font-bold uppercase tracking-wider mb-3">Track</span>
+                    <h3 id="q-text" class="text-lg sm:text-xl font-bold text-navy leading-snug mb-5">Question loads here...</h3>
+                    <div id="q-options" class="space-y-3"></div>
+
+                    <div id="q-explanation-box" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900">
+                        <p class="font-bold flex items-center gap-1.5 mb-1"><i class="fa-solid fa-lightbulb text-emerald-600"></i> Explanation</p>
+                        <p id="q-explanation-text" class="leading-relaxed"></p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <button id="btn-prev-q" onclick="prevQuestion()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold text-sm disabled:opacity-40">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Previous
+                        </button>
+                        <button id="btn-next-q" onclick="nextQuestion()" class="px-5 py-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-sm shadow-sm">
+                            Next <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                        <button id="btn-finish-q" onclick="finishQuiz()" class="hidden px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm">
+                            Submit Quiz <i class="fa-solid fa-check ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Result Screen -->
+            <div id="quiz-result-screen" class="hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 text-center shadow-sm max-w-2xl mx-auto">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-navy">Mock Test Completed!</h3>
+                <p id="result-message" class="text-sm text-slate-600 mt-1">Your score has been saved locally.</p>
+
+                <div class="grid grid-cols-3 gap-3 my-6">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-500">Score</p>
+                        <p id="res-score" class="text-2xl font-extrabold text-royal-600 mt-1">0/6</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-500">Accuracy</p>
+                        <p id="res-accuracy" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-500">Time Taken</p>
+                        <p id="res-time" class="text-2xl font-extrabold text-navy mt-1">00:00</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="retryCurrentTrack()" class="px-6 py-2.5 bg-royal-600 hover:bg-royal-700 text-white font-bold text-sm rounded-xl shadow-sm">
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i> Retry Track
+                    </button>
+                    <button onclick="exitQuizToTracks()" class="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl">
+                        Choose Another Track
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: FREE ASPIRANT TOOLS ==================== -->
+        <section id="tab-tools" class="tab-section hidden space-y-6">
+            <div>
+                <h2 data-i18n="tools_title" class="text-2xl font-extrabold text-navy">Free Aspirant Utility Tools</h2>
+                <p data-i18n="tools_sub" class="text-sm text-slate-500 mt-1">100% private in-browser tools for form fill-up, eligibility checks, and typing skill tests.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- TOOL 1: EXAM AGE CALCULATOR -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-royal-50 text-royal-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-navy text-lg">Exam Age Calculator</h3>
+                            <p class="text-xs text-slate-500">Exact age on cut-off date + Category relaxation guide</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Date of Birth</label>
+                                <input type="date" id="calc-dob" value="2000-04-15" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">As-On Cut-off Date</label>
+                                <input type="date" id="calc-cutoff" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Exam Standard & Category</label>
+                            <select id="calc-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-royal-600">
+                                <option value="40|Tripura State UR">Tripura State (TPSC/JRBT) — UR (Max 40 yrs)</option>
+                                <option value="45|Tripura State SC/ST/PH">Tripura State — SC / ST / PH (+5 yrs → Max 45 yrs)</option>
+                                <option value="30|Central SSC/RRB UR">Central (SSC CGL / RRB NTPC) — UR (Max 30 yrs)</option>
+                                <option value="33|Central OBC">Central — OBC (+3 yrs → Max 33 yrs)</option>
+                                <option value="35|Central SC/ST">Central — SC / ST (+5 yrs → Max 35 yrs)</option>
+                                <option value="40|Central PwD">Central — PwD (+10 yrs → Max 40 yrs)</option>
+                            </select>
+                        </div>
+                        <button onclick="calculateExamAge()" class="w-full py-2.5 bg-royal-600 hover:bg-royal-700 text-white font-bold text-sm rounded-xl shadow-sm transition-colors">
+                            Calculate Exact Age
+                        </button>
+                    </div>
+
+                    <div id="age-result-box" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Exact Age on Cut-off Date</p>
+                        <p id="age-exact-text" class="text-xl font-extrabold text-navy"></p>
+                        <div id="age-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold"></div>
+                    </div>
+                </div>
+
+                <!-- TOOL 2: TYPING SPEED TEST -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-keyboard"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy text-lg">LDC / SSC / JAA Typing Test</h3>
+                                <p class="text-xs text-slate-500">60-Second Live WPM & Accuracy (Target: 35–40 WPM)</p>
+                            </div>
+                        </div>
+                        <button onclick="resetTypingTest()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Reset
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 mb-3 text-center">
+                        <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <p class="text-[10px] font-bold text-slate-500 uppercase">Time</p>
+                            <p id="type-timer" class="text-lg font-extrabold text-rose-600">60s</p>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <p class="text-[10px] font-bold text-slate-500 uppercase">WPM</p>
+                            <p id="type-wpm" class="text-lg font-extrabold text-royal-600">0</p>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <p class="text-[10px] font-bold text-slate-500 uppercase">Accuracy</p>
+                            <p id="type-acc" class="text-lg font-extrabold text-emerald-600">100%</p>
+                        </div>
+                        <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                            <p class="text-[10px] font-bold text-slate-500 uppercase">Errors</p>
+                            <p id="type-err" class="text-lg font-extrabold text-navy">0</p>
+                        </div>
+                    </div>
+
+                    <div id="typing-passage-display" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-relaxed font-mono text-slate-600 select-none mb-3 max-h-32 overflow-y-auto"></div>
+                    <textarea id="typing-input" rows="3" oninput="handleTypingInput()" placeholder="Start typing the passage above to begin the 60s timer..."
+                        class="w-full p-3 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"></textarea>
+                </div>
+
+                <!-- TOOL 3: PHOTO & SIGNATURE KB RESIZER (FULL WIDTH) -->
+                <div class="lg:col-span-2 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-image"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy text-lg">Photo & Signature KB Resizer (100% Private In-Browser)</h3>
+                                <p class="text-xs text-slate-500">Resize passport photos & signatures to exact SSC, TPSC, IBPS & RRB KB limits—images never leave your device.</p>
+                            </div>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold self-start sm:self-auto">
+                            <i class="fa-solid fa-shield-halved"></i> Zero Server Upload
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Controls -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Upload Photo or Signature (JPG / PNG)</label>
+                                <input type="file" id="resizer-file-input" accept="image/*" onchange="handleImageUpload(event)"
+                                    class="block w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-royal-50 file:text-royal-700 hover:file:bg-royal-100 border border-slate-200 rounded-xl p-1.5 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">2. Quick Exam Preset</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="applyResizerPreset(200, 230, 0.80, 'SSC/TPSC Photo (20-50 KB)')" class="p-2 rounded-xl border border-slate-200 hover:border-royal-600 hover:bg-royal-50 text-left text-xs font-semibold transition-all">
+                                        <span class="block font-bold text-navy">SSC / TPSC Photo</span>
+                                        <span class="text-[10px] text-slate-500">200×230 px • 20–50 KB</span>
+                                    </button>
+                                    <button onclick="applyResizerPreset(140, 60, 0.78, 'SSC/TPSC Signature (10-20 KB)')" class="p-2 rounded-xl border border-slate-200 hover:border-royal-600 hover:bg-royal-50 text-left text-xs font-semibold transition-all">
+                                        <span class="block font-bold text-navy">SSC / TPSC Sign</span>
+                                        <span class="text-[10px] text-slate-500">140×60 px • 10–20 KB</span>
+                                    </button>
+                                    <button onclick="applyResizerPreset(200, 230, 0.75, 'IBPS / SBI Photo (20-50 KB)')" class="p-2 rounded-xl border border-slate-200 hover:border-royal-600 hover:bg-royal-50 text-left text-xs font-semibold transition-all">
+                                        <span class="block font-bold text-navy">IBPS / SBI Photo</span>
+                                        <span class="text-[10px] text-slate-500">200×230 px • 20–50 KB</span>
+                                    </button>
+                                    <button onclick="applyResizerPreset(240, 320, 0.82, 'RRB Photo (30-70 KB)')" class="p-2 rounded-xl border border-slate-200 hover:border-royal-600 hover:bg-royal-50 text-left text-xs font-semibold transition-all">
+                                        <span class="block font-bold text-navy">RRB NTPC / Gr-D</span>
+                                        <span class="text-[10px] text-slate-500">240×320 px • 30–70 KB</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Width (px)</label>
+                                    <input type="number" id="resizer-width" value="200" min="40" max="1500" oninput="processResizedImage()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">Height (px)</label>
+                                    <input type="number" id="resizer-height" value="230" min="30" max="1500" oninput="processResizedImage()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm">
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                    <span>JPG Compression Quality</span>
+                                    <span id="resizer-quality-val" class="text-royal-600">80%</span>
+                                </div>
+                                <input type="range" id="resizer-quality" min="10" max="100" value="80" oninput="processResizedImage()" class="w-full accent-royal-600">
+                            </div>
+                        </div>
+
+                        <!-- Live Preview & Download -->
+                        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col items-center justify-center text-center min-h-[260px]">
+                            <div id="resizer-placeholder" class="text-slate-400 space-y-2">
+                                <i class="fa-regular fa-image text-4xl"></i>
+                                <p class="text-xs font-medium">Upload an image to preview resized dimensions & exact KB size.</p>
+                            </div>
+                            <div id="resizer-preview-box" class="hidden w-full flex flex-col items-center space-y-3">
+                                <img id="resizer-preview-img" alt="Resized Preview" class="max-h-44 rounded-lg border border-slate-300 shadow-sm bg-white object-contain">
+                                <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
+                                    <span id="resizer-dim-badge" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700">200 × 230 px</span>
+                                    <span id="resizer-kb-badge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">0 KB</span>
+                                </div>
+                                <button onclick="downloadResizedImage()" class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-download"></i> Download Resized JPG
+                                </button>
+                            </div>
+                            <canvas id="resizer-canvas" class="hidden"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM QUICK-BAR ==================== -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.05)] px-1 py-1.5 flex justify-around items-center" id="mobile-nav">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold">
+            <i class="fa-solid fa-house text-base"></i><span>Home</span>
+        </button>
+        <button onclick="switchTab('exams')" data-tab="exams" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold">
+            <i class="fa-solid fa-layer-group text-base"></i><span>Exams</span>
+        </button>
+        <button onclick="switchTab('resources')" data-tab="resources" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold">
+            <i class="fa-solid fa-book-bookmark text-base"></i><span>PYQs</span>
+        </button>
+        <button onclick="switchTab('quiz')" data-tab="quiz" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold">
+            <i class="fa-solid fa-bolt text-base"></i><span>Quiz</span>
+        </button>
+        <button onclick="switchTab('tools')" data-tab="tools" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold">
+            <i class="fa-solid fa-screwdriver-wrench text-base"></i><span>Tools</span>
+        </button>
+    </nav>
+
+    <!-- ==================== EXAM SYLLABUS & DETAILS MODAL ==================== -->
+    <div id="exam-modal" class="hidden fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex items-center justify-between gap-3">
+                <div>
+                    <span id="modal-exam-tag" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700">TPSC</span>
+                    <h3 id="modal-exam-title" class="text-lg sm:text-xl font-extrabold text-navy mt-1">Exam Title</h3>
+                </div>
+                <button onclick="closeModal('exam-modal')" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-exam-body" class="p-6 space-y-4 text-sm text-slate-700"></div>
+            <div class="sticky bottom-0 px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <a id="modal-exam-official" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-royal-600 hover:underline flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Official Website
+                </a>
+                <div class="flex items-center gap-2">
+                    <button id="modal-exam-download" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i> Download Syllabus & Prep Plan
+                    </button>
+                    <button onclick="closeModal('exam-modal')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== RESOURCE READER / PREVIEW MODAL ==================== -->
+    <div id="resource-modal" class="hidden fixed inset-0 z-50 bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-100 px-6 py-4 flex items-center justify-between gap-3">
+                <div>
+                    <span id="modal-res-tag" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-royal-50 text-royal-700">Resource</span>
+                    <h3 id="modal-res-title" class="text-lg font-extrabold text-navy mt-1">Study Sheet</h3>
+                </div>
+                <button onclick="closeModal('resource-modal')" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <pre id="modal-res-content" class="whitespace-pre-wrap font-sans text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-200"></pre>
+            </div>
+            <div class="sticky bottom-0 px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+                <button id="modal-res-download" class="px-5 py-2 bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs rounded-xl shadow-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i> Download Study Sheet (.txt)
+                </button>
+                <button onclick="closeModal('resource-modal')" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 bg-navy text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5 max-w-xs">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+        <span id="toast-msg">Notification</span>
+    </div>
+
+    <!-- ==================== MODULAR JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           1. GLOBAL BILINGUAL UI DICTIONARY (ENGLISH & বাংলা)
+           ========================================================================= */
+        const I18N = {
+            en: {
+                nav_home: "Home", nav_exams: "All Exams", nav_resources: "Resources & PYQs", nav_quiz: "Mock Quiz", nav_tools: "Free Tools",
+                hero_badge: "100% Free • Ad-Free • Built for Tripura Aspirants",
+                hero_title: "One Free Platform for Every Tripura State & Central Govt Exam",
+                hero_sub: "Syllabi, PYQs, study notes, bilingual mock quizzes, and form-fillup tools for TPSC, Industries & Commerce, JRBT, TRBT, High Court, Police, SSC, Railways & Banking.",
+                sec_alerts: "Latest Alerts & Exam Tracker",
+                sec_progress: "Your Study Progress (Saved Locally)",
+                exams_title: "All Exams Directory (28+ Exams)",
+                exams_sub: "Every big & small Tripura State exam plus SSC, Railways (RRB), and Banking with full syllabi & prep plans.",
+                res_title: "Study Resources, PYQs & Official Portals",
+                res_sub: "Read in-browser, download rich study sheets & formula guides, or jump straight to verified official portals.",
+                quiz_title: "Bilingual Mock Quiz Arena",
+                quiz_sub: "Choose your exam track • Instant English / বাংলা toggle • Detailed Explanations",
+                tools_title: "Free Aspirant Utility Tools",
+                tools_sub: "100% private in-browser tools for form fill-up, eligibility checks, and typing skill tests."
+            },
+            bn: {
+                nav_home: "হোম", nav_exams: "সব পরীক্ষা", nav_resources: "রিসোর্স ও PYQ", nav_quiz: "মক কুইজ", nav_tools: "ফ্রি টুলস",
+                hero_badge: "১০০% ফ্রি • বিজ্ঞাপন-মুক্ত • ত্রিপুরার ছাত্রছাত্রীদের জন্য",
+                hero_title: "ত্রিপুরা রাজ্য ও কেন্দ্রীয় সরকারি চাকরির সেরা ফ্রি প্ল্যাটফর্ম",
+                hero_sub: "TPSC, Industries & Commerce, JRBT, TRBT, High Court, Police, SSC, Railways এবং Banking পরীক্ষার সিলেবাস, PYQ, নোটস ও মক টেস্ট একসাথে।",
+                sec_alerts: "সাম্প্রতিক আপডেট ও পরীক্ষার ক্যালেন্ডার",
+                sec_progress: "আপনার প্রস্তুতির অগ্রগতি",
+                exams_title: "সমস্ত সরকারি পরীক্ষার তালিকা (২৮+ পরীক্ষা)",
+                exams_sub: "ত্রিপুরার ছোট-বড় সব রাজ্য পরীক্ষা এবং SSC, Railways ও Banking পরীক্ষার সম্পূর্ণ সিলেবাস।",
+                res_title: "স্টাডি নোটস, PYQ ও অফিসিয়াল পোর্টাল",
+                res_sub: "অনলাইনে পড়ুন, ফ্রি স্টাডি শিট ডাউনলোড করুন এবং অফিসিয়াল ওয়েবসাইটে সরাসরি যান।",
+                quiz_title: "দ্বিভাষিক মক কুইজ এরিনা",
+                quiz_sub: "আপনার পরীক্ষার ট্র্যাক বেছে নিন • ইংরেজি ও বাংলায় প্রশ্ন ও বিস্তারিত ব্যাখ্যা",
+                tools_title: "ফ্রি পরীক্ষার্থী টুলস",
+                tools_sub: "ফর্ম ফিলাপের জন্য বয়স ক্যালকুলেটর, টাইপিং টেস্ট এবং ফটো/স্বাক্ষর KB রিসাইজার।"
+            }
+        };
+
+        let globalLang = 'en';
+
+        /* =========================================================================
+           2. COMPREHENSIVE 28-EXAM DIRECTORY DATASET
+           ========================================================================= */
+        const EXAM_CATEGORIES = [
+            { id: "ALL", label: "All Exams" },
+            { id: "TPSC", label: "TPSC & State Admin" },
+            { id: "DEPT", label: "Dept & Small State Exams" },
+            { id: "SSC", label: "SSC" },
+            { id: "RRB", label: "Railways (RRB)" },
+            { id: "BANK", label: "Banking & Insurance" }
+        ];
+
+        const EXAMS_DATA = [
+            // --- TPSC & STATE ADMIN (8) ---
+            {
+                id: "tpsc_tcs", cat: "TPSC", tag: "TPSC", title: "TCS & TPS Grade-II",
+                summary: "Tripura Civil Service & Tripura Police Service — premier Group-A Gazetted state administrative posts.",
+                eligibility: "Bachelor's Degree in any discipline from a recognized University.",
+                age: "21–40 years (5 years relaxation for SC/ST/PH/Govt Servants).",
+                prtc: "PRTC mandatory + desirable knowledge of Bengali or Kokborok.",
+                pattern: "Prelims (200 Marks MCQ) → Mains (800 Marks Descriptive, 8 Papers) → Personality Test (100 Marks).",
+                official: "https://tpsc.tripura.gov.in",
+                syllabus: ["English & Bengali/Kokborok Essay", "History, Geography & Culture of Tripura & NE India", "Indian Polity, Constitution & Governance", "Indian Economy & Tripura Budget", "General Science, Aptitude & Current Affairs"]
+            },
+            {
+                id: "tpsc_combined", cat: "TPSC", tag: "TPSC", title: "TPSC Combined (TCCE / Misc.)",
+                summary: "Combined Competitive Exam for Election Inspector, Sub-Inspector of Food, Supervisor ICDS & Misc. Group-C posts.",
+                eligibility: "Graduation from a recognized University.",
+                age: "18–40 years (+5 years for SC/ST/PH).",
+                prtc: "PRTC required as per Tripura Govt recruitment rules.",
+                pattern: "Prelims (100/200 Marks MCQ) → Mains (Written Descriptive/MCQ) → Personality Test.",
+                official: "https://tpsc.tripura.gov.in",
+                syllabus: ["English Composition & Grammar", "Tripura GK, History & Culture", "National & International Current Affairs", "Simple Arithmetic & Mental Ability", "Indian Constitution & Panchayati Raj"]
+            },
+            {
+                id: "tpsc_excise", cat: "TPSC", tag: "TPSC", title: "TPSC Sub-Inspector of Excise",
+                summary: "Recruitment for Sub-Inspector of Excise under Finance Department (Excise), Govt. of Tripura.",
+                eligibility: "Graduate in any discipline + Physical standard requirements.",
+                age: "21–40 years (+5 years for SC/ST).",
+                prtc: "Valid PRTC & knowledge of Bengali/Kokborok required.",
+                pattern: "Physical Standard Test → Written Exam (English, GK & Aptitude) → Interview.",
+                official: "https://tpsc.tripura.gov.in",
+                syllabus: ["General English & Drafting", "Tripura GK & Current Affairs", "Indian Polity & Basic Excise Awareness", "Arithmetic & Logical Reasoning"]
+            },
+            {
+                id: "tpsc_pa", cat: "TPSC", tag: "TPSC", title: "TPSC Personal Assistant (PA Gr-II)",
+                summary: "Stenographer / Personal Assistant Grade-II posts in Tripura Secretariat & State Departments.",
+                eligibility: "12th Pass / Graduation + Shorthand (100 WPM) & Typing (40 WPM) proficiency.",
+                age: "18–40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC mandatory.",
+                pattern: "Preliminary MCQ → Typewriting & Shorthand Skill Test → Mains Written.",
+                official: "https://tpsc.tripura.gov.in",
+                syllabus: ["English Grammar, Precis & Official Correspondence", "General Knowledge & Tripura Current Affairs", "Shorthand Transcription & Computer Typing"]
+            },
+            {
+                id: "tpsc_ato", cat: "TPSC", tag: "TPSC", title: "TPSC Assistant Technical Officer (IT)",
+                summary: "Technical IT officer posts under Directorate of Information Technology, Govt. of Tripura.",
+                eligibility: "B.Tech/B.E in CSE/IT or MCA / M.Sc (CS/IT).",
+                age: "Up to 40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC required for state domicile preference/eligibility.",
+                pattern: "Written Examination (General Studies + Core Computer Science/IT) → Interview.",
+                official: "https://tpsc.tripura.gov.in",
+                syllabus: ["Data Structures, Algorithms & DBMS", "Computer Networks, Cyber Security & OS", "Web Technologies & Cloud Fundamentals", "Tripura GK & General English"]
+            },
+            {
+                id: "tpsc_tes", cat: "TPSC", tag: "TPSC", title: "TPSC TES / Junior Engineer (JE)",
+                summary: "Tripura Engineering Service (Grade-V) Civil, Mechanical & Electrical Engineer posts.",
+                eligibility: "Degree or Diploma in Civil / Mechanical / Electrical Engineering.",
+                age: "Up to 40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC mandatory.",
+                pattern: "Prelims (MCQ) → Mains (Core Engineering + General Studies) → Personality Test.",
+                official: "https://tpsc.tripura.gov.in",
+                syllabus: ["Core Civil / Electrical / Mechanical Engineering", "General English & Tripura GK", "Engineering Aptitude & Project Management"]
+            },
+            {
+                id: "tpsc_lda", cat: "TPSC", tag: "TPSC", title: "TPSC LD Assistant-cum-Typist",
+                summary: "Lower Division Assistant-cum-Typist posts across Tripura Secretariat & TPSC offices.",
+                eligibility: "Madhyamik / HS (+2) with Computer Typing speed of 30–35 WPM.",
+                age: "18–40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC required.",
+                pattern: "Written Exam (English, GK, Simple Arithmetic) → Computer Typing Test.",
+                official: "https://tpsc.tripura.gov.in",
+                syllabus: ["English Grammar & Vocabulary", "Tripura History, Geography & Polity", "Basic Computer Operations (MS Office)", "Elementary Mathematics"]
+            },
+            {
+                id: "tpsc_agri", cat: "TPSC", tag: "TPSC", title: "TPSC Agriculture Officer (TAFS)",
+                summary: "Tripura Agriculture & Farmers' Welfare Service Grade-V Gazetted Officer recruitment.",
+                eligibility: "B.Sc. in Agriculture / Horticulture from a recognized University.",
+                age: "Up to 40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC mandatory.",
+                pattern: "Written Exam (Agriculture Science + GK/English) → Interview.",
+                official: "https://tpsc.tripura.gov.in",
+                syllabus: ["Agronomy, Soil Science & Plant Breeding", "Horticulture & Plant Pathology", "Tripura Agriculture Schemes & Rural Economy", "General English & Tripura GK"]
+            },
+
+            // --- DEPT & SMALL STATE EXAMS (11) ---
+            {
+                id: "ind_eo", cat: "DEPT", tag: "Industries & Commerce", title: "Extension Officer (Industries)",
+                summary: "Directorate of Industries & Commerce, Tripura — promoting MSMEs, handloom, bamboo & local startups.",
+                eligibility: "Graduate in Science / Commerce / Arts or Diploma in Engineering.",
+                age: "18–40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC mandatory + knowledge of Bengali/Kokborok.",
+                pattern: "Written MCQ/Descriptive Exam (GK, English, Industrial/MSME Awareness) → Interview.",
+                official: "https://industries.tripura.gov.in",
+                syllabus: ["Tripura Industrial Policy & MSME Schemes (PMEGP, Swavalamban)", "Tripura Economy: Bamboo, Rubber, Tea & Handloom", "General English & Precis Writing", "Tripura GK, Current Affairs & Basic Arithmetic"]
+            },
+            {
+                id: "ind_fa", cat: "DEPT", tag: "Industries & Commerce", title: "Field Assistant (Industries & Commerce)",
+                summary: "Field-level technical & survey posts under Tripura Industries & Commerce Department.",
+                eligibility: "HS (+2) Pass or equivalent (Science/Commerce preferred for technical wings).",
+                age: "18–40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC mandatory.",
+                pattern: "Written MCQ Test (English, Tripura GK, Job-Oriented Aptitude) → Viva-Voce.",
+                official: "https://industries.tripura.gov.in",
+                syllabus: ["General English & Comprehension", "Tripura Geography, Districts & Industrial Estates (Bodhjungnagar, RK Nagar)", "Basic Arithmetic & Data Interpretation", "Basic Computer & MS Excel"]
+            },
+            {
+                id: "ind_store", cat: "DEPT", tag: "Industries & Commerce", title: "Junior Store Keeper / Industrial Promotion",
+                summary: "Store management, inventory & industrial estate support posts under Industries & Commerce, Tripura.",
+                eligibility: "Madhyamik (10th) / HS (+2) with basic computer/store-keeping knowledge.",
+                age: "18–40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC mandatory.",
+                pattern: "Written Objective Test → Interview.",
+                official: "https://industries.tripura.gov.in",
+                syllabus: ["General Awareness & Tripura GK", "Basic Bookkeeping, Inventory & Store Procedures", "Simple Arithmetic & English Grammar"]
+            },
+            {
+                id: "jrbt_c", cat: "DEPT", tag: "JRBT", title: "JRBT Group C (LDC, Agri Asst, Pump Op.)",
+                summary: "Joint Recruitment Board Tripura mass recruitment for LDC, Agri Assistant & Junior Operator.",
+                eligibility: "Madhyamik / HS (+2) depending on post; Computer knowledge for LDC.",
+                age: "18–40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC & Bengali/Kokborok knowledge required.",
+                pattern: "Paper I (English & GK) + Paper II (Job-Oriented/Aptitude) → Interview (15 Marks).",
+                official: "https://jrbtripura.com",
+                syllabus: ["English Grammar & Vocabulary", "Tripura GK, History & Culture", "Basic Computer Knowledge", "Simple Arithmetic & Job-Specific Basics"]
+            },
+            {
+                id: "jrbt_d", cat: "DEPT", tag: "JRBT", title: "JRBT Group D (MTS / Peon / Helper)",
+                summary: "Multi-Tasking Staff & Group-D vacancies across Tripura State Government offices.",
+                eligibility: "Class VIII / Madhyamik (10th) pass as per post notification.",
+                age: "18–40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC mandatory.",
+                pattern: "Written MCQ Test (85 Marks) → Interview (15 Marks).",
+                official: "https://jrbtripura.com",
+                syllabus: ["General Knowledge & Tripura Basics", "Elementary English & Bengali/Kokborok", "Basic Everyday Arithmetic"]
+            },
+            {
+                id: "trbt_tet", cat: "DEPT", tag: "TRBT", title: "Tripura TET (Paper I & II) + STGT/STPGT",
+                summary: "Teachers' Recruitment Board Tripura exams for Primary, Upper Primary, Graduate & Post-Graduate Teachers.",
+                eligibility: "12th+D.El.Ed (TET-I), Graduation+B.Ed (TET-II/STGT), PG+B.Ed (STPGT).",
+                age: "No upper age limit for TET; up to 40 yrs (+5 SC/ST) for STGT/STPGT.",
+                prtc: "PRTC required for regular Tripura Govt teacher appointments.",
+                pattern: "150 MCQs • 150 Marks • 2.5 Hours • No Negative Marking.",
+                official: "https://trb.tripura.gov.in",
+                syllabus: ["Child Development & Pedagogy", "Language I (English) & Language II (Bengali/Kokborok)", "Math & EVS (Paper I) / Social Studies or Science (Paper II)", "Subject Specialization (for STGT/STPGT)"]
+            },
+            {
+                id: "hc_tripura", cat: "DEPT", tag: "High Court", title: "High Court of Tripura (JAA, SCA, Gr-D, TJS)",
+                summary: "Junior Administrative Assistant, Senior Computer Assistant, Group D & Tripura Judicial Service.",
+                eligibility: "Graduation + Computer Diploma (JAA/SCA); LLB (TJS); Class VIII/X (Group D).",
+                age: "18–40 years (+5 years SC/ST).",
+                prtc: "Indian Citizens eligible; Bengali/Kokborok tested in Mains.",
+                pattern: "Prelims Screening → Mains Written → Typing Test (35–40 WPM) & Viva-Voce.",
+                official: "https://thc.nic.in",
+                syllabus: ["General English, Precis & Essay", "Tripura GK, Current Affairs & Legal Awareness", "Computer Fundamentals & Typing Speed", "Constitutional Law & CrPC/BNSS (for TJS)"]
+            },
+            {
+                id: "tripura_police", cat: "DEPT", tag: "Police & TSR", title: "Tripura Police Constable, SI & TSR",
+                summary: "Tripura State Rifles (TSR) Riflemen, Police Constable (Men/Women) & Sub-Inspector recruitment.",
+                eligibility: "Constable/TSR: 10th Pass. Sub-Inspector: Graduation.",
+                age: "Constable: 18–22/25 yrs; SI: 21–27 yrs (+5 yrs SC/ST).",
+                prtc: "PRTC mandatory.",
+                pattern: "Physical Measurement & Endurance Test (PMT/PET) → Written Exam → Medical & Viva.",
+                official: "https://tripurapolice.gov.in",
+                syllabus: ["Physical Endurance (Running, Jumps)", "Tripura GK & Indian Geography", "Elementary Math & Reasoning", "English & Bengali/Kokborok Comprehension"]
+            },
+            {
+                id: "tripura_forest", cat: "DEPT", tag: "Forest Dept", title: "Tripura Forest Guard & Forester",
+                summary: "Tripura Forest Department recruitment for Forest Guard, Forester & Wildlife protection staff.",
+                eligibility: "Madhyamik (Forest Guard) / HS Science (Forester) + Physical Standards.",
+                age: "18–40 years (+5 years SC/ST).",
+                prtc: "PRTC mandatory.",
+                pattern: "Physical Efficiency Test (Walking Test) → Written Exam → Interview.",
+                official: "https://forest.tripura.gov.in",
+                syllabus: ["Tripura Wildlife Sanctuaries, Flora & Fauna", "General Science & Environmental Studies", "Tripura Geography & Forest Conservation", "Basic Math & English"]
+            },
+            {
+                id: "amc_tscb", cat: "DEPT", tag: "AMC & TSCB", title: "AMC & Tripura State Cooperative Bank (TSCB)",
+                summary: "Agartala Municipal Corporation (AMC) clerical/technical posts & TSCB Assistant Manager / Cash-cum-Clerk.",
+                eligibility: "HS (+2) / Graduation with Computer proficiency.",
+                age: "18–40 years (+5 years SC/ST/PH).",
+                prtc: "PRTC & local language fluency required.",
+                pattern: "Written Objective Test (Reasoning, Quant, English, Banking/Municipal GK) → Interview.",
+                official: "https://agartalacity.tripura.gov.in",
+                syllabus: ["Quantitative Aptitude & Reasoning", "Cooperative Banking & Tripura Economy (TSCB)", "Urban Governance & Swachh Bharat (AMC)", "English & Computer Knowledge"]
+            },
+            {
+                id: "sofed_sau", cat: "DEPT", tag: "SOFED / SAU", title: "SOFED & Social Audit Unit (Tripura)",
+                summary: "Society for Entrepreneurship Development (SOFED) & Tripura Social Audit Unit (MGNREGA) contractual/regular posts.",
+                eligibility: "Graduation / MSW / Rural Development or 12th Pass (for Village Resource Persons).",
+                age: "18–40 years (+5 years SC/ST).",
+                prtc: "PRTC mandatory.",
+                pattern: "Written Test / Skill Test → Personal Interview.",
+                official: "https://rural.tripura.gov.in",
+                syllabus: ["MGNREGA Act, PMAY-G & Rural Development Schemes", "Social Audit Process & Gram Sabha", "Tripura Panchayati Raj & TTAADC", "Basic Computer & Report Writing"]
+            },
+
+            // --- SSC (6) ---
+            {
+                id: "ssc_cgl", cat: "SSC", tag: "SSC", title: "SSC CGL (Combined Graduate Level)",
+                summary: "Group B & C Central Govt Officer posts (Income Tax Inspector, ASO, Auditor, GST Inspector).",
+                eligibility: "Bachelor's Degree in any discipline.",
+                age: "18–30 / 32 years (OBC +3, SC/ST +5, PwD +10).",
+                prtc: "All India (No PRTC needed). Agartala exam center available.",
+                pattern: "Tier-I (Qualifying MCQ, 200 Marks) → Tier-II (Math, Reasoning, English, GA, Computer + DEST Typing).",
+                official: "https://ssc.gov.in",
+                syllabus: ["Quantitative Aptitude (Arithmetic + Advanced Math)", "General Intelligence & Reasoning", "English Comprehension & Grammar", "General Awareness & Computer Knowledge"]
+            },
+            {
+                id: "ssc_chsl", cat: "SSC", tag: "SSC", title: "SSC CHSL (10+2 Level)",
+                summary: "Lower Division Clerk (LDC), Junior Secretariat Assistant (JSA) & Data Entry Operator (DEO) in Central Ministries.",
+                eligibility: "12th Standard (HS) Pass from a recognized board.",
+                age: "18–27 years (OBC +3, SC/ST +5).",
+                prtc: "All India. Agartala center available.",
+                pattern: "Tier-I (MCQ) → Tier-II (Objective + Skill/Typing Test 35 WPM).",
+                official: "https://ssc.gov.in",
+                syllabus: ["English Language & Comprehension", "General Intelligence", "Quantitative Aptitude", "General Awareness & Typing Speed (35 WPM)"]
+            },
+            {
+                id: "ssc_mts", cat: "SSC", tag: "SSC", title: "SSC MTS & Havaldar",
+                summary: "Multi-Tasking (Non-Technical) Staff & Havaldar (CBIC/CBN) in Central Government offices.",
+                eligibility: "Matriculation (10th / Madhyamik) Pass.",
+                age: "18–25 / 27 years (OBC +3, SC/ST +5).",
+                prtc: "All India. Bengali language option available in CBT!",
+                pattern: "Single CBE: Session-I (Math & Reasoning - Qualifying) + Session-II (GA & English - Merit) + PET (Havaldar).",
+                official: "https://ssc.gov.in",
+                syllabus: ["Numerical & Mathematical Ability", "Reasoning Ability & Problem Solving", "General Awareness (History, Polity, Science, Static GK)", "English Language & Comprehension"]
+            },
+            {
+                id: "ssc_gd", cat: "SSC", tag: "SSC", title: "SSC GD Constable (CAPF, Assam Rifles)",
+                summary: "Constable (GD) in BSF, CISF, CRPF, SSB, ITBP, Assam Rifles & SSF — high Tripura state quota!",
+                eligibility: "10th Pass (Madhyamik).",
+                age: "18–23 years (OBC +3, SC/ST +5).",
+                prtc: "Domicile/PRTC of Tripura gives access to Tripura State & Border District cut-offs!",
+                pattern: "Computer Based Exam (80 Qs, 160 Marks, available in Bengali) → PET/PST → Medical.",
+                official: "https://ssc.gov.in",
+                syllabus: ["General Intelligence & Reasoning", "General Knowledge & Awareness", "Elementary Mathematics", "English / Hindi"]
+            },
+            {
+                id: "ssc_sp", cat: "SSC", tag: "SSC", title: "SSC Selection Post (Phase XII/XIII)",
+                summary: "Specialized Matric, 10+2 & Graduate level vacancies across Central Ministries & NE Region.",
+                eligibility: "10th / 12th / Graduation depending on post code.",
+                age: "18–25 / 27 / 30 years (Relaxations apply).",
+                prtc: "All India (NWR/NER Guwahati region covers Tripura).",
+                pattern: "Single Computer Based Test (100 Qs, 200 Marks) → Document Verification.",
+                official: "https://ssc.gov.in",
+                syllabus: ["General Intelligence", "General Awareness", "Quantitative Aptitude", "English Language"]
+            },
+            {
+                id: "ssc_je", cat: "SSC", tag: "SSC", title: "SSC JE (Junior Engineer)",
+                summary: "Junior Engineer (Civil, Mechanical, Electrical) in CPWD, MES, BRO & Central Water Commission.",
+                eligibility: "Diploma / B.Tech in Civil, Electrical, or Mechanical Engineering.",
+                age: "Up to 30 / 32 years (OBC +3, SC/ST +5).",
+                prtc: "All India.",
+                pattern: "Paper-I (CBT: Reasoning, GA, Engineering) → Paper-II (CBT: Core Engineering).",
+                official: "https://ssc.gov.in",
+                syllabus: ["General Intelligence & Reasoning", "General Awareness", "Core Civil / Mechanical / Electrical Engineering"]
+            },
+
+            // --- RAILWAYS / RRB (5) ---
+            {
+                id: "rrb_ntpc", cat: "RRB", tag: "Railways • RRB", title: "RRB NTPC (Graduate & Undergraduate)",
+                summary: "Station Master, Goods Train Manager, Commercial Clerk & Junior Clerk under RRB Guwahati (NFR).",
+                eligibility: "12th Pass (UG posts) or Graduation (Graduate posts).",
+                age: "18–30 (UG) / 18–33 (Grad) yrs (+3 OBC, +5 SC/ST).",
+                prtc: "All India (Apply via RRB Guwahati for Tripura/NFR postings). Exam available in Bengali.",
+                pattern: "CBT-1 → CBT-2 → CBAT (Station Master) / Typing Skill Test (Clerks) → DV.",
+                official: "https://www.rrbguwahati.gov.in",
+                syllabus: ["Mathematics (Arithmetic, Mensuration, DI)", "General Intelligence & Reasoning", "General Awareness (Science, History, Polity, Railways GK)"]
+            },
+            {
+                id: "rrb_groupd", cat: "RRB", tag: "Railways • RRB", title: "RRB Group D (Level-1 Posts)",
+                summary: "Track Maintainer, Pointsman & Assistant posts in Indian Railways (Northeast Frontier Railway).",
+                eligibility: "10th Pass (Madhyamik) OR ITI.",
+                age: "18–33 years (+3 OBC, +5 SC/ST).",
+                prtc: "All India. CBT available in Bengali.",
+                pattern: "Single CBT (100 Qs, 90 Mins) → Physical Efficiency Test (PET) → DV & Medical.",
+                official: "https://www.rrbguwahati.gov.in",
+                syllabus: ["General Science (Class 10 NCERT Physics, Chem, Bio)", "Mathematics", "General Intelligence & Reasoning", "General Awareness & Current Affairs"]
+            },
+            {
+                id: "rrb_alp", cat: "RRB", tag: "Railways • RRB", title: "RRB ALP & Technician",
+                summary: "Assistant Loco Pilot & Railway Technicians across Indian Railways zones.",
+                eligibility: "10th + ITI / Diploma / B.Tech (or 12th PCM for Tech Signal).",
+                age: "18–30 / 33 years (+3 OBC, +5 SC/ST).",
+                prtc: "All India.",
+                pattern: "CBT-1 → CBT-2 (Part A + Relevant Trade Part B) → CBAT (for ALP).",
+                official: "https://www.rrbguwahati.gov.in",
+                syllabus: ["Mathematics & Reasoning", "Basic Science & Engineering Drawing", "Relevant ITI Trade Syllabus", "General Awareness"]
+            },
+            {
+                id: "rrb_je", cat: "RRB", tag: "Railways • RRB", title: "RRB JE (Junior Engineer)",
+                summary: "Technical Junior Engineer, Depot Material Superintendent & CMA in Indian Railways.",
+                eligibility: "3-Year Diploma or B.Tech in relevant Engineering stream.",
+                age: "18–33 years (+3 OBC, +5 SC/ST).",
+                prtc: "All India.",
+                pattern: "CBT-1 (Non-Tech) → CBT-2 (Technical + Physics/Chem + Computer) → DV.",
+                official: "https://www.rrbguwahati.gov.in",
+                syllabus: ["Mathematics, Reasoning & General Science", "Core Engineering Discipline", "Basics of Computers & Environment Pollution"]
+            },
+            {
+                id: "rpf_const", cat: "RRB", tag: "Railways • RPF", title: "RPF Constable & Sub-Inspector",
+                summary: "Railway Protection Force Constable & SI recruitment for railway security.",
+                eligibility: "10th Pass (Constable) / Graduation (SI).",
+                age: "18–28 years (+3 OBC, +5 SC/ST).",
+                prtc: "All India.",
+                pattern: "CBT (120 Qs: GA 50, Arithmetic 35, Reasoning 35) → PET/PMT → DV.",
+                official: "https://www.rrbguwahati.gov.in",
+                syllabus: ["General Awareness (50 Marks — Polity, History, Science)", "Arithmetic (35 Marks)", "General Intelligence & Reasoning (35 Marks)"]
+            },
+
+            // --- BANKING & INSURANCE (5) ---
+            {
+                id: "ibps_rrb", cat: "BANK", tag: "Banking • TGB", title: "IBPS RRB PO & Clerk (Tripura Gramin Bank)",
+                summary: "Officer Scale-I (PO) & Office Assistant (Clerk) — direct posting in Tripura Gramin Bank (TGB)!",
+                eligibility: "Bachelor's Degree in any discipline + Local Language (Bengali/Kokborok).",
+                age: "Clerk: 18–28 yrs; PO: 18–30 yrs (+3 OBC, +5 SC/ST).",
+                prtc: "Proficiency in Tripura local language (Bengali/Kokborok) is a huge advantage for TGB!",
+                pattern: "Prelims (Reasoning & Quant — NO English in Prelims!) → Mains (+ Computer, GA, English/Hindi) → Interview (PO).",
+                official: "https://www.ibps.in",
+                syllabus: ["Reasoning Ability & Puzzles", "Quantitative Aptitude & Data Interpretation", "Banking & Financial Awareness", "Computer Knowledge & English/Hindi"]
+            },
+            {
+                id: "ibps_po", cat: "BANK", tag: "Banking", title: "IBPS PO & IBPS Clerk",
+                summary: "Probationary Officer & Clerical cadre in 11 Public Sector Banks (PNB, UCO, Canara, Bank of India, etc.).",
+                eligibility: "Graduation in any discipline.",
+                age: "20–28 (Clerk) / 20–30 (PO) yrs (+3 OBC, +5 SC/ST).",
+                prtc: "State-wise vacancies for Clerk (apply under Tripura for local posting).",
+                pattern: "Prelims (100 Marks) → Mains (200 Marks) → Interview (PO only).",
+                official: "https://www.ibps.in",
+                syllabus: ["English Language & Reading Comprehension", "Quantitative Aptitude & DI", "Reasoning & Computer Aptitude", "General / Economy / Banking Awareness"]
+            },
+            {
+                id: "sbi_po", cat: "BANK", tag: "Banking • SBI", title: "SBI PO & SBI Junior Associate (Clerk)",
+                summary: "India's largest public sector bank recruitment with attractive salary & Northeast Circle postings.",
+                eligibility: "Graduation in any discipline.",
+                age: "20–28 (Clerk) / 21–30 (PO) yrs (+3 OBC, +5 SC/ST).",
+                prtc: "Apply under North East Circle (Tripura) for SBI Clerk; local language test applies.",
+                pattern: "Prelims → Mains (Objective + Descriptive for PO) → Psychometric & Interview (PO).",
+                official: "https://sbi.co.in/web/careers",
+                syllabus: ["Reasoning & Seating Arrangement", "Data Analysis & Quantitative Aptitude", "English Language", "Banking, RBI Circulars & Current Affairs"]
+            },
+            {
+                id: "rbi_asst", cat: "BANK", tag: "Banking • RBI", title: "RBI Assistant & Office Attendant",
+                summary: "Reserve Bank of India clerical & support staff recruitment (Guwahati/Agartala regional office).",
+                eligibility: "Graduation with 50% (Assistant) / 10th Pass (Office Attendant).",
+                age: "20–28 (Asst) / 18–25 (Attendant) yrs (+3 OBC, +5 SC/ST).",
+                prtc: "Language Proficiency Test (LPT) in Bengali/Assamese/local language.",
+                pattern: "Prelims → Mains → Language Proficiency Test (LPT).",
+                official: "https://opportunities.rbi.org.in",
+                syllabus: ["Numerical Ability & Reasoning", "English Language", "General & RBI Banking Awareness", "Computer Knowledge"]
+            },
+            {
+                id: "lic_aao", cat: "BANK", tag: "Insurance • LIC", title: "LIC AAO & ADO",
+                summary: "Assistant Administrative Officer (AAO) & Apprentice Development Officer (ADO) in Life Insurance Corp.",
+                eligibility: "Bachelor's Degree in any discipline.",
+                age: "21–30 years (+3 OBC, +5 SC/ST).",
+                prtc: "All India (Agartala Division under Eastern Zone).",
+                pattern: "Prelims → Mains (Reasoning, Quant, Insurance & Financial Market Awareness) → Interview.",
+                official: "https://licindia.in/bottom-links/careers",
+                syllabus: ["Reasoning & Data Analysis", "Insurance & Financial Market Awareness", "General Knowledge & Current Affairs", "English (Qualifying)"]
+            }
+        ];
+
+        /* =========================================================================
+           3. STUDY RESOURCES, PYQs & OFFICIAL PORTALS VAULT
+           ========================================================================= */
+        const RESOURCES_DATA = [
+            {
+                id: "res-1", cat: "Tripura State & GK", type: "Study Notes & Formula Sheets",
+                title: "Complete Tripura GK Master Sheet (History, Geo & Polity)",
+                desc: "High-yield one-liners on Manikya Dynasty, 8 Districts, Rivers, Peaks, TTAADC, GI Tags & State Symbols.",
+                content: `COMPLETE TRIPURA GK MASTER SHEET (TPSC / JRBT / POLICE / INDUSTRIES)
+====================================================================
+1. STATEHOOD & FORMATION
+- Merger with India: 15 October 1949 (Tripura Merger Agreement signed by Maharani Kanchan Prava Devi).
+- Union Territory: 1 November 1956.
+- Full Statehood: 21 January 1972 (North-Eastern Areas Reorganisation Act, 1971).
+- Capital: Agartala | High Court of Tripura established: 23 March 2013.
+
+2. GEOGRAPHY & RIVERS
+- Total Area: 10,491 sq. km (3rd smallest state in India).
+- International Border: 856 km with Bangladesh (surrounded on 3 sides).
+- Highest Peak: Betlingchhip (939 m) in Jampui Hills, North Tripura.
+- Longest River: Manu River (167 km). Other major rivers: Gomati (largest by volume), Khowai, Howrah, Muhuri, Feni.
+- Major Lakes: Rudrasagar Lake (Ramsar Site, Neermahal), Dumboor Lake (Gomati), Kamalasagar.
+
+3. POLITY & ADMINISTRATION
+- 8 Districts: West Tripura, South Tripura, North Tripura, Dhalai, Unakoti, Khowai, Sepahijala, Gomati.
+- Assembly Seats: 60 | Lok Sabha: 2 (Tripura West, Tripura East-ST) | Rajya Sabha: 1.
+- TTAADC: Constituted under 6th Schedule of Indian Constitution (HQ: Khumulwng).
+- First Chief Minister: Sachindra Lal Singh | First Governor: B.K. Nehru.
+
+4. STATE SYMBOLS & GI TAGS
+- State Animal: Phayre's Langur (Chasma Banor) | State Bird: Green Imperial Pigeon.
+- State Tree: Agarwood | State Flower: Nageshwar | State Fruit: Queen Pineapple.
+- Recent GI Tags: Matabari Pera, Risa (traditional attire), Queen Pineapple.`
+            },
+            {
+                id: "res-2", cat: "Industries & Dept", type: "Study Notes & Formula Sheets",
+                title: "Tripura Industries & Commerce + MSME Schemes Guide",
+                desc: "Essential notes for Extension Officer (Industries), Field Assistant & Store Keeper exams.",
+                content: `TRIPURA INDUSTRIES & COMMERCE EXAM PREP SHEET
+=============================================
+1. KEY INDUSTRIAL ESTATES IN TRIPURA
+- Bodhjungnagar Industrial Growth Centre (West Tripura) — Largest industrial hub.
+- R.K. Nagar Industrial Estate (Rubber Park & Bamboo Park).
+- Dukli, Badharghat, Dharmanagar, Kumarghat & Udaipur Industrial Estates.
+
+2. CORE ECONOMIC SECTORS OF TRIPURA
+- Natural Rubber: Tripura is the 2nd largest producer of natural rubber in India (after Kerala).
+- Bamboo & Agarwood: Bamboo Mission & Tripura Agarwood Policy promote value-added exports.
+- Handloom & Handicrafts: Risa, Pachra, cane & bamboo crafts.
+- Tea & Natural Gas: ONGC gas-based power projects (Palatana OTPC, Monarchak).
+
+3. KEY SCHEMES FOR EXTENSION OFFICER / FIELD ASSISTANT
+- PMEGP (Prime Minister's Employment Generation Programme): Credit-linked subsidy for micro-enterprises (15%–35% subsidy).
+- Swavalamban Scheme (Tripura Govt): Self-employment subsidy scheme for unemployed youth.
+- PM Vishwakarma Yojana: Support for traditional artisans & craftspeople.
+- TIIPS (Tripura Industrial Investment Promotion Incentive Scheme).`
+            },
+            {
+                id: "res-3", cat: "Tripura State & GK", type: "PYQ Papers",
+                title: "TPSC Combined & JRBT Group C/D Solved PYQ Highlights",
+                desc: "Curated repeated previous year questions from TPSC Prelims, JRBT LDC & TRBT T-TET.",
+                content: `TPSC & JRBT REPEATED PYQ HIGHLIGHTS (SOLVED)
+============================================
+Q1. Who named Agartala's Ujjayanta Palace?
+Ans: Rabindranath Tagore (Built by Maharaja Radha Kishore Manikya, 1899-1901).
+
+Q2. Maitri Setu connects Sabroom (Tripura) with which town in Bangladesh?
+Ans: Ramgarh (built over the Feni River, 1.9 km long).
+
+Q3. Which wildlife sanctuary in Tripura is famous for Clouded Leopard & Phayre's Langur?
+Ans: Sepahijala Wildlife Sanctuary (also home to Clouded Leopard National Park).
+
+Q4. In MS Word, what is the shortcut key to insert a Hyperlink? (JRBT LDC PYQ)
+Ans: Ctrl + K.
+
+Q5. Which Article of the Indian Constitution deals with the Panchayati Raj system?
+Ans: Article 243 (73rd Constitutional Amendment Act, 1992).`
+            },
+            {
+                id: "res-4", cat: "SSC", type: "Study Notes & Formula Sheets",
+                title: "SSC Quant & Advanced Math Quick Formula Sheet",
+                desc: "Must-know formulas for SSC CGL, CHSL, MTS & GD: Percentage, SI/CI, Algebra, Geometry & Mensuration.",
+                content: `SSC QUANT & MATH QUICK FORMULA SHEET
+====================================
+1. PERCENTAGE & PROFIT-LOSS
+- Successive % Change = x + y + (xy / 100)
+- Profit % = (Profit / CP) × 100 | Discount % = (Discount / MP) × 100
+- CP / MP = (100 - Discount%) / (100 + Profit%)
+
+2. SIMPLE & COMPOUND INTEREST
+- SI = (P × R × T) / 100
+- CI Amount = P × (1 + R/100)^T
+- Difference between CI & SI for 2 years = P × (R/100)^2
+
+3. ALGEBRA IDENTITIES
+- If x + 1/x = k, then x² + 1/x² = k² - 2, and x³ + 1/x³ = k³ - 3k.
+- a³ + b³ + c³ - 3abc = (a + b + c)(a² + b² + c² - ab - bc - ca).
+
+4. MENSURATION & TRIGONOMETRY
+- Area of Equilateral Triangle = (√3 / 4) × a²
+- Volume of Cylinder = πr²h | Volume of Cone = (1/3)πr²h | Sphere = (4/3)πr³
+- sin²θ + cos²θ = 1 | 1 + tan²θ = sec²θ | 1 + cot²θ = cosec²θ`
+            },
+            {
+                id: "res-5", cat: "SSC", type: "PYQ Papers",
+                title: "SSC CGL / CHSL / GD High-Frequency GK & English PYQs",
+                desc: "Most repeated static GK, Indian Polity articles, idioms, and one-word substitutions.",
+                content: `SSC CGL / CHSL / GD HIGH-FREQUENCY PYQ CAPSULE
+=============================================
+1. REPEATED POLITY & HISTORY PYQs
+- Article 17: Abolition of Untouchability | Article 21A: Right to Education.
+- Battle of Plassey: 1757 | Battle of Buxar: 1764.
+- Fundamental Duties (Art 51A) added by 42nd Amendment (1976) on Swaran Singh Committee recommendation.
+
+2. REPEATED ENGLISH IDIOMS
+- "Bite the bullet": To face a difficult situation bravely.
+- "Once in a blue moon": Very rarely.
+- "Break the ice": To initiate a conversation in an awkward situation.
+
+3. HIGH-SCORING TIP FOR TRIPURA SSC GD ASPIRANTS
+- Focus on Scoring 35+ in Reasoning & 32+ in Math/English; Tripura State & Border District cut-offs are very achievable with daily mock practice.`
+            },
+            {
+                id: "res-6", cat: "Railways", type: "Study Notes & Formula Sheets",
+                title: "RRB NTPC & Group D General Science (NCERT) Capsule",
+                desc: "Physics SI units, Chemistry periodic table & Biology vitamins/diseases for RRB CBT-1 & CBT-2.",
+                content: `RRB NTPC & GROUP D GENERAL SCIENCE CAPSULE
+==========================================
+1. PHYSICS — SI UNITS & INSTRUMENTS
+- Force: Newton | Power: Watt | Pressure: Pascal | Resistance: Ohm | Frequency: Hertz.
+- Mirror formula: 1/f = 1/v + 1/u | Ohm's Law: V = IR.
+- Concave Mirror: Used in headlights & shaving mirrors. Convex Mirror: Rear-view mirror.
+
+2. CHEMISTRY — COMMON FORMULAS
+- Washing Soda: Na2CO3·10H2O | Baking Soda: NaHCO3 | Bleaching Powder: CaOCl2.
+- Plaster of Paris: CaSO4·½H2O | Laughing Gas: Nitrous Oxide (N2O).
+- pH of Human Blood: 7.35 – 7.45 (Slightly alkaline).
+
+3. BIOLOGY — VITAMINS & DEFICIENCY
+- Vit A (Retinol): Night Blindness | Vit B1 (Thiamine): Beriberi.
+- Vit C (Ascorbic Acid): Scurvy | Vit D (Calciferol): Rickets.
+- Vit K: Blood clotting failure. Powerhouse of cell: Mitochondria.`
+            },
+            {
+                id: "res-7", cat: "Banking", type: "Study Notes & Formula Sheets",
+                title: "Banking Awareness & Tripura Gramin Bank (TGB) Notes",
+                desc: "RBI Monetary Policy (Repo, CRR, SLR), NABARD, Basel Norms, UPI/NEFT & RRB essentials.",
+                content: `BANKING AWARENESS & IBPS RRB (TGB) STUDY NOTES
+==============================================
+1. RBI & MONETARY POLICY TOOLS
+- RBI Established: 1 April 1935 (Hilton Young Commission) | Nationalized: 1 Jan 1949.
+- Repo Rate: Rate at which RBI lends short-term funds to commercial banks.
+- CRR (Cash Reserve Ratio): % of NDTL kept as cash with RBI (no interest earned).
+- SLR (Statutory Liquidity Ratio): % of NDTL kept by banks in liquid assets (cash, gold, govt securities).
+
+2. REGIONAL RURAL BANKS (RRBs) & TRIPURA GRAMIN BANK (TGB)
+- RRBs were established under RRB Act, 1976 (Narasimham Committee).
+- Shareholding Pattern of RRBs: Central Govt (50%), State Govt (15%), Sponsor Bank (35%).
+- Tripura Gramin Bank (TGB): Headquartered in Agartala; Sponsor Bank is Punjab National Bank (PNB).
+
+3. PAYMENT SYSTEMS
+- NEFT: No minimum/maximum limit, 24×7.
+- RTGS: Minimum ₹2 Lakh, real-time gross settlement.
+- NPCI Products: UPI, RuPay, IMPS, AePS, FASTag.`
+            },
+            {
+                id: "res-8", cat: "Tripura State & GK", type: "Booklists & Free Links",
+                title: "Best Standard Booklist (State + SSC + RRB + Banking)",
+                desc: "Zero-confusion, topper-recommended booklist so you don't waste money on unnecessary guides.",
+                content: `TOPPER-RECOMMENDED BOOKLIST (ZERO CLUTTER)
+==========================================
+1. TRIPURA STATE EXAMS (TPSC / JRBT / INDUSTRIES / POLICE)
+- Tripura GK: "Tripura General Knowledge" (by R. Gupta / local standard Bengali-English editions) + Tripura Govt Economic Review.
+- Indian Polity: M. Laxmikanth (for TCS/TPS) or Lucent GK (for Group C/D).
+- English: Wren & Martin / S.P. Bakshi.
+
+2. SSC (CGL / CHSL / MTS / GD)
+- Math: R.S. Aggarwal (Basics) + Pinnacle / Kiran PYQ Chapterwise.
+- English: Neetu Singh Vol-1 + BlackBook of English Vocabulary.
+- GK: Lucent GK + NCERT Class 6–10 summary.
+
+3. RAILWAYS (RRB NTPC / GROUP D)
+- Science: NCERT Class 9 & 10 Science + Speedy Railway Science.
+- Math & Reasoning: Youth Competition Times (YCT) RRB PYQ.
+
+4. BANKING (IBPS RRB / SBI / TGB)
+- Quant & Reasoning: Practice daily puzzles & DI (Free PDFs + Ace Quant/Reasoning).
+- Banking Awareness: RBI Official Website FAQs & Monthly Current Affairs.`
+            },
+            // --- VERIFIED OFFICIAL PORTALS ---
+            { id: "port-1", cat: "Tripura State & GK", type: "Official Portals", title: "TPSC Official Portal", desc: "Official notifications, online application, syllabus & results for TCS, TPS, Combined & ATO.", url: "https://tpsc.tripura.gov.in" },
+            { id: "port-2", cat: "Industries & Dept", type: "Official Portals", title: "Industries & Commerce Dept., Tripura", desc: "Official notices, MSME schemes & departmental recruitment updates for Tripura.", url: "https://industries.tripura.gov.in" },
+            { id: "port-3", cat: "Tripura State & GK", type: "Official Portals", title: "JRBT & TRBT Official Portals", desc: "Joint Recruitment Board Tripura (Group C/D) & Teachers' Recruitment Board Tripura.", url: "https://jrbtripura.com" },
+            { id: "port-4", cat: "Tripura State & GK", type: "Official Portals", title: "High Court of Tripura", desc: "Official recruitment portal for JAA, Senior Computer Assistant, Group D & Judicial Service.", url: "https://thc.nic.in" },
+            { id: "port-5", cat: "SSC", type: "Official Portals", title: "SSC Official Portal (New)", desc: "One-Time Registration (OTR), notifications & admit cards for CGL, CHSL, MTS, GD & JE.", url: "https://ssc.gov.in" },
+            { id: "port-6", cat: "Railways", type: "Official Portals", title: "RRB Guwahati (Tripura / NFR Zone)", desc: "Official Railway Recruitment Board portal covering Tripura & Northeast Frontier Railway.", url: "https://www.rrbguwahati.gov.in" },
+            { id: "port-7", cat: "Banking", type: "Official Portals", title: "IBPS, SBI & RBI Careers", desc: "Official portal for IBPS RRB (Tripura Gramin Bank), IBPS PO/Clerk & SBI exams.", url: "https://www.ibps.in" }
+        ];
+
+        /* =========================================================================
+           4. 4-TRACK BILINGUAL MOCK QUIZ ARENA (24 REAL EXAM-GRADE QUESTIONS)
+           ========================================================================= */
+        const QUIZ_TRACKS = [
+            {
+                id: "tripura_gk",
+                title: "Tripura GK, History & Polity",
+                subtitle: "TPSC • JRBT • Industries & Commerce • Police",
+                icon: "fa-landmark-dome",
+                color: "emerald",
+                questions: [
+                    {
+                        en: { q: "On which date did Tripura attain full statehood?", options: ["15 October 1949", "21 January 1972", "26 January 1950", "1 November 1956"], exp: "Tripura became a full-fledged Indian state on 21 January 1972 under the North-Eastern Areas (Reorganisation) Act, 1971." },
+                        bn: { q: "ত্রিপুরা কোন তারিখে পূর্ণ রাজ্যের মর্যাদা লাভ করে?", options: ["১৫ অক্টোবর ১৯৪৯", "২১ জানুয়ারি ১৯৭২", "২৬ জানুয়ারি ১৯৫০", "১ নভেম্বর ১৯৫৬"], exp: "১৯৭২ সালের ২১ জানুয়ারি উত্তর-পূর্ব অঞ্চল (পুনর্গঠন) আইনের অধীনে ত্রিপুরা পূর্ণাঙ্গ রাজ্যে পরিণত হয়।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Which is the largest industrial growth centre in Tripura?", options: ["Dharmanagar", "Bodhjungnagar", "Udaipur", "Sabroom"], exp: "Bodhjungnagar Industrial Growth Centre (West Tripura) is the largest industrial hub under the Dept. of Industries & Commerce, Tripura." },
+                        bn: { q: "ত্রিপুরার বৃহত্তম শিল্প বিকাশ কেন্দ্র (Industrial Growth Centre) কোনটি?", options: ["ধর্মনগর", "বোধজংনগর", "উদয়পুর", "সাব্রুম"], exp: "পশ্চিম ত্রিপুরার বোধজংনগর শিল্প বিকাশ কেন্দ্র হলো ত্রিপুরার বৃহত্তম শিল্প কেন্দ্র।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Which is the highest mountain peak in Tripura?", options: ["Betlingchhip", "Atharamura", "Baramura", "Devtamura"], exp: "Betlingchhip (~939 m) in the Jampui Hills of North Tripura is the highest peak in Tripura." },
+                        bn: { q: "ত্রিপুরার সর্বোচ্চ পর্বতশৃঙ্গ কোনটি?", options: ["বেতলিংছিপ", "আঠারোমুড়া", "বড়মুড়া", "দেবতামুড়া"], exp: "উত্তর ত্রিপুরার জম্পুই পাহাড়ের বেতলিংছিপ (প্রায় ৯৩৯ মিটার) হলো ত্রিপুরার সর্বোচ্চ শৃঙ্গ।" },
+                        answer: 0
+                    },
+                    {
+                        en: { q: "TTAADC was constituted under which Schedule of the Indian Constitution?", options: ["Fifth Schedule", "Sixth Schedule", "Seventh Schedule", "Eighth Schedule"], exp: "Tripura Tribal Areas Autonomous District Council (TTAADC) was brought under the 6th Schedule in 1985." },
+                        bn: { q: "ভারতীয় সংবিধানের কোন তফসিলের অধীনে TTAADC গঠিত হয়েছিল?", options: ["পঞ্চম তফসিল", "ষষ্ঠ তফসিল", "সপ্তম তফসিল", "অষ্টম তফসিল"], exp: "১৯৮৫ সালে ভারতীয় সংবিধানের ষষ্ঠ তফসিলের অধীনে TTAADC অন্তর্ভুক্ত করা হয়।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Neermahal water palace is situated in the middle of which lake?", options: ["Dumboor Lake", "Rudrasagar Lake", "Kamalasagar Lake", "Kalyan Sagar"], exp: "Neermahal was built in 1930 by Maharaja Bir Bikram Kishore Manikya in the middle of Rudrasagar Lake (a Ramsar site)." },
+                        bn: { q: "নীরমহল জলপ্রাসাদ কোন হ্রদের মাঝখানে অবস্থিত?", options: ["ডুম্বুর হ্রদ", "রুদ্রসাগর হ্রদ", "কমলাসাগর হ্রদ", "কল্যাণ সাগর"], exp: "১৯৩০ সালে মহারাজা বীর বিক্রম কিশোর মাণিক্য রুদ্রসাগর হ্রদের মাঝখানে নীরমহল নির্মাণ করেন।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Which traditional attire of Tripura recently received a Geographical Indication (GI) tag?", options: ["Mekhela Chador", "Risa", "Phanek", "Puan"], exp: "Tripura's traditional handwoven cloth 'Risa' (along with Matabari Pera) received the prestigious GI Tag." },
+                        bn: { q: "ত্রিপুরার কোন ঐতিহ্যবাহী পোশাক সম্প্রতি জিআই (GI) ট্যাগ লাভ করেছে?", options: ["মেখেলা চাদর", "রিসা (Risa)", "ফানেক", "পুয়ান"], exp: "ত্রিপুরার ঐতিহ্যবাহী হাতে বোনা পোশাক 'রিসা' এবং 'মাতাবাড়ি পেড়া' জিআই ট্যাগ লাভ করেছে।" },
+                        answer: 1
+                    }
+                ]
+            },
+            {
+                id: "ssc_ga",
+                title: "SSC General Awareness & Aptitude",
+                subtitle: "SSC CGL • CHSL • MTS • GD Constable",
+                icon: "fa-building-columns",
+                color: "royal",
+                questions: [
+                    {
+                        en: { q: "Which Article of the Indian Constitution abolishes 'Untouchability'?", options: ["Article 14", "Article 15", "Article 17", "Article 19"], exp: "Article 17 of the Indian Constitution abolishes untouchability and forbids its practice in any form." },
+                        bn: { q: "ভারতীয় সংবিধানের কোন অনুচ্ছেদে 'অস্পৃশ্যতা' বিলুপ্ত করা হয়েছে?", options: ["অনুচ্ছেদ ১৪", "অনুচ্ছেদ ১৫", "অনুচ্ছেদ ১৭", "অনুচ্ছেদ ১৯"], exp: "ভারতীয় সংবিধানের ১৭ নং অনুচ্ছেদে অস্পৃশ্যতা নিষিদ্ধ করা হয়েছে।" },
+                        answer: 2
+                    },
+                    {
+                        en: { q: "If x + 1/x = 5, what is the value of x² + 1/x²?", options: ["25", "23", "27", "21"], exp: "Using the identity x² + 1/x² = (x + 1/x)² - 2 = 5² - 2 = 25 - 2 = 23." },
+                        bn: { q: "যদি x + 1/x = 5 হয়, তবে x² + 1/x² এর মান কত?", options: ["২৫", "২৩", "২৭", "২১"], exp: "সূত্র অনুযায়ী: x² + 1/x² = (x + 1/x)² - 2 = 5² - 2 = ২৩।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Choose the correct meaning of the idiom: 'Once in a blue moon'.", options: ["Every night", "Very rarely", "In great anger", "Immediately"], exp: "'Once in a blue moon' is a high-frequency SSC idiom meaning something that happens very rarely." },
+                        bn: { q: "'Once in a blue moon' বাগধারাটির সঠিক অর্থ কোনটি?", options: ["প্রতি রাতে", "কদাচিৎ / খুব কমই", "অত্যন্ত রাগে", "তাৎক্ষণিকভাবে"], exp: "'Once in a blue moon' অর্থ হলো কদাচিৎ বা খুব কমই ঘটে এমন কিছু।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Fundamental Duties were added to the Indian Constitution by which Amendment?", options: ["42nd Amendment", "44th Amendment", "73rd Amendment", "86th Amendment"], exp: "The 42nd Constitutional Amendment Act (1976) added Part IV-A (Article 51A) based on the Swaran Singh Committee." },
+                        bn: { q: "কোন সংশোধনীর মাধ্যমে ভারতীয় সংবিধানে মৌলিক কর্তব্য যুক্ত করা হয়?", options: ["৪২তম সংশোধনী", "৪৪তম সংশোধনী", "৭৩তম সংশোধনী", "৮৬তম সংশোধনী"], exp: "১৯৭৬ সালের ৪২তম সংবিধান সংশোধনীর মাধ্যমে মৌলিক কর্তব্য (অনুচ্ছেদ ৫১A) যুক্ত করা হয়।" },
+                        answer: 0
+                    },
+                    {
+                        en: { q: "A shopkeeper sells an item for ₹600 at a 20% profit. What was the Cost Price?", options: ["₹480", "₹500", "₹520", "₹450"], exp: "CP = (SP × 100) / (100 + Profit%) = (600 × 100) / 120 = ₹500." },
+                        bn: { q: "একজন দোকানদার ২০% লাভে ৬০০ টাকায় একটি জিনিস বিক্রি করেন। ক্রয়মূল্য কত ছিল?", options: ["৪৮০ টাকা", "৫০০ টাকা", "৫২০ টাকা", "৪৫০ টাকা"], exp: "ক্রয়মূল্য = (৬০০ × ১০০) / ১২০ = ৫০০ টাকা।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Who was the first woman Governor of an Indian state?", options: ["Sucheta Kripalani", "Sarojini Naidu", "Annie Besant", "Vijayalakshmi Pandit"], exp: "Sarojini Naidu became the first woman Governor of an Indian state (United Provinces / UP) in 1947." },
+                        bn: { q: "ভারতের কোনো রাজ্যের প্রথম মহিলা রাজ্যপাল কে ছিলেন?", options: ["সুচেতা কৃপালনী", "সরোজিনী নাইডু", "অ্যানি বেসান্ত", "বিজয়লক্ষ্মী পণ্ডিত"], exp: "সরোজিনী নাইডু ১৯৪৭ সালে উত্তরপ্রদেশের প্রথম মহিলা রাজ্যপাল নিযুক্ত হন।" },
+                        answer: 1
+                    }
+                ]
+            },
+            {
+                id: "rrb_sci",
+                title: "Railways General Science & RRB GK",
+                subtitle: "RRB NTPC • Group D • ALP • RPF",
+                icon: "fa-train-subway",
+                color: "amber",
+                questions: [
+                    {
+                        en: { q: "What is the SI unit of Electrical Resistance?", options: ["Volt", "Ampere", "Ohm", "Watt"], exp: "The SI unit of electrical resistance is Ohm (Ω), named after Georg Simon Ohm." },
+                        bn: { q: "বৈদ্যুতিক রোধের (Electrical Resistance) SI একক কী?", options: ["ভোল্ট", "অ্যাম্পিয়ার", "ওহম (Ohm)", "ওয়াট"], exp: "বৈদ্যুতিক রোধের SI একক হলো ওহম (Ω)।" },
+                        answer: 2
+                    },
+                    {
+                        en: { q: "Which organelle is known as the 'Powerhouse of the Cell'?", options: ["Ribosome", "Lysosome", "Mitochondria", "Golgi Body"], exp: "Mitochondria generate most of the cell's supply of ATP (chemical energy), hence called the powerhouse of the cell." },
+                        bn: { q: "কোন কোষীয় অঙ্গাণুকে 'কোষের শক্তিঘর' (Powerhouse of the Cell) বলা হয়?", options: ["রাইবোজোম", "লাইসোজোম", "মাইটোকন্ড্রিয়া", "গলগি বডি"], exp: "মাইটোকন্ড্রিয়া ATP আকারে শক্তি উৎপন্ন করে বলে একে কোষের শক্তিঘর বলা হয়।" },
+                        answer: 2
+                    },
+                    {
+                        en: { q: "What is the chemical formula of Baking Soda?", options: ["Na2CO3", "NaHCO3", "CaOCl2", "NaOH"], exp: "Baking Soda is Sodium Bicarbonate, with the chemical formula NaHCO3." },
+                        bn: { q: "বেকিং সোডার রাসায়নিক সংকেত কোনটি?", options: ["Na2CO3", "NaHCO3", "CaOCl2", "NaOH"], exp: "বেকিং সোডার রাসায়নিক নাম সোডিয়াম বাইকার্বোনেট এবং সংকেত NaHCO3।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Deficiency of Vitamin C causes which disease?", options: ["Rickets", "Beriberi", "Scurvy", "Night Blindness"], exp: "Deficiency of Vitamin C (Ascorbic Acid) causes Scurvy, leading to bleeding gums." },
+                        bn: { q: "ভিটামিন সি (Vitamin C)-এর অভাবে কোন রোগ হয়?", options: ["রিকেট", "বেরিবেরি", "স্কার্ভি", "রাতকানা"], exp: "ভিটামিন সি-এর অভাবে স্কার্ভি রোগ হয়।" },
+                        answer: 2
+                    },
+                    {
+                        en: { q: "Agartala Railway Station falls under which zone of Indian Railways?", options: ["Eastern Railway", "Northeast Frontier Railway (NFR)", "South Eastern Railway", "East Central Railway"], exp: "Agartala and all of Tripura fall under the Lumding Division of Northeast Frontier Railway (NFR), HQ Maligaon (Guwahati)." },
+                        bn: { q: "আগরতলা রেলওয়ে স্টেশন ভারতীয় রেলের কোন জোনের অন্তর্গত?", options: ["ইস্টার্ন রেলওয়ে", "নর্থইস্ট ফ্রন্টিয়ার রেলওয়ে (NFR)", "সাউথ ইস্টার্ন রেলওয়ে", "ইস্ট সেন্ট্রাল রেলওয়ে"], exp: "ত্রিপুরার রেলপথ নর্থইস্ট ফ্রন্টিয়ার রেলওয়ে (NFR)-এর লুমডিং ডিভিশনের অন্তর্গত।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Which mirror is used as a rear-view mirror in vehicles?", options: ["Concave Mirror", "Convex Mirror", "Plane Mirror", "Cylindrical Mirror"], exp: "Convex mirrors always form erect, diminished images and provide a wider field of view." },
+                        bn: { q: "যানবাহনের রিয়ার-ভিউ (Rear-view) দর্পণ হিসেবে কোন দর্পণ ব্যবহৃত হয়?", options: ["অবতল দর্পণ", "উত্তল দর্পণ (Convex)", "সমতল দর্পণ", "চোঙাকৃতি দর্পণ"], exp: "উত্তল দর্পণ বিস্তৃত ক্ষেত্র দেখায় এবং সর্বদা সোজা প্রতিবিম্ব গঠন করে।" },
+                        answer: 1
+                    }
+                ]
+            },
+            {
+                id: "bank_eco",
+                title: "Banking Awareness & Indian Economy",
+                subtitle: "IBPS RRB (TGB) • IBPS PO/Clerk • SBI • RBI",
+                icon: "fa-sack-dollar",
+                color: "purple",
+                questions: [
+                    {
+                        en: { q: "Which Public Sector Bank is the Sponsor Bank of Tripura Gramin Bank (TGB)?", options: ["State Bank of India", "Punjab National Bank", "UCO Bank", "Bank of Baroda"], exp: "Punjab National Bank (PNB) is the Sponsor Bank of Tripura Gramin Bank (holding 35% share)." },
+                        bn: { q: "ত্রিপুরা গ্রামীণ ব্যাঙ্ক (TGB)-এর স্পনসর ব্যাঙ্ক (Sponsor Bank) কোনটি?", options: ["স্টেট ব্যাঙ্ক অফ ইন্ডিয়া", "পাঞ্জাব ন্যাশনাল ব্যাঙ্ক (PNB)", "ইউকো ব্যাঙ্ক", "ব্যাঙ্ক অফ বরোদা"], exp: "পাঞ্জাব ন্যাশনাল ব্যাঙ্ক (PNB) হলো ত্রিপুরা গ্রামীণ ব্যাঙ্কের স্পনসর ব্যাঙ্ক।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "In which year was the Reserve Bank of India (RBI) established?", options: ["1935", "1947", "1949", "1955"], exp: "RBI was established on 1 April 1935 under the RBI Act, 1934 (and nationalized on 1 January 1949)." },
+                        bn: { q: "ভারতীয় রিজার্ভ ব্যাঙ্ক (RBI) কত সালে প্রতিষ্ঠিত হয়?", options: ["১৯৩৫", "১৯৪৭", "১৯৪৯", "১৯৫৫"], exp: "১৯৩৫ সালের ১ এপ্রিল RBI প্রতিষ্ঠিত হয় এবং ১৯৪৯ সালে জাতীয়করণ করা হয়।" },
+                        answer: 0
+                    },
+                    {
+                        en: { q: "What is the minimum transaction amount for RTGS in India?", options: ["₹10,000", "₹50,000", "₹1 Lakh", "₹2 Lakh"], exp: "RTGS (Real Time Gross Settlement) is meant for high-value transactions with a minimum limit of ₹2 Lakh." },
+                        bn: { q: "ভারতে RTGS লেনদেনের ন্যূনতম পরিমাণ কত?", options: ["১০,০০০ টাকা", "৫০,০০০ টাকা", "১ লক্ষ টাকা", "২ লক্ষ টাকা"], exp: "RTGS-এর মাধ্যমে ন্যূনতম ২ লক্ষ টাকা লেনদেন করা যায়।" },
+                        answer: 3
+                    },
+                    {
+                        en: { q: "What does 'CRR' stand for in Banking terminology?", options: ["Credit Reserve Ratio", "Cash Reserve Ratio", "Capital Risk Ratio", "Current Repo Rate"], exp: "CRR (Cash Reserve Ratio) is the percentage of a bank's total deposits that must be maintained as cash with the RBI." },
+                        bn: { q: "ব্যাঙ্কিং পরিভাষায় 'CRR'-এর পূর্ণরূপ কী?", options: ["Credit Reserve Ratio", "Cash Reserve Ratio", "Capital Risk Ratio", "Current Repo Rate"], exp: "CRR-এর পূর্ণরূপ Cash Reserve Ratio, যা ব্যাঙ্কগুলিকে RBI-এর কাছে নগদ হিসেবে জমা রাখতে হয়।" },
+                        answer: 1
+                    },
+                    {
+                        en: { q: "Which organization developed and operates the UPI (Unified Payments Interface) system?", options: ["RBI", "SEBI", "NPCI", "NABARD"], exp: "NPCI (National Payments Corporation of India) developed and operates UPI, RuPay, and IMPS." },
+                        bn: { q: "UPI (Unified Payments Interface) সিস্টেম কোন সংস্থা পরিচালনা করে?", options: ["RBI", "SEBI", "NPCI", "NABARD"], exp: "NPCI (National Payments Corporation of India) UPI এবং RuPay পরিচালনা করে।" },
+                        answer: 2
+                    },
+                    {
+                        en: { q: "What is the State Government's shareholding percentage in Regional Rural Banks (RRBs)?", options: ["50%", "35%", "15%", "25%"], exp: "In RRBs, Central Govt holds 50%, Sponsor Bank holds 35%, and State Govt holds 15%." },
+                        bn: { q: "আঞ্চলিক গ্রামীণ ব্যাঙ্কগুলিতে (RRB) রাজ্য সরকারের অংশীদারিত্ব কত শতাংশ?", options: ["৫০%", "৩৫%", "১৫%", "২৫%"], exp: "RRB-তে কেন্দ্রীয় সরকার ৫০%, স্পনসর ব্যাঙ্ক ৩৫% এবং রাজ্য সরকার ১৫% অংশীদার থাকে।" },
+                        answer: 2
+                    }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           5. STATE & INITIALIZATION
+           ========================================================================= */
+        const STORAGE_KEY = 'tripuraExamHub_v2_stats';
+        let userStats = { quizzesTaken: 0, totalQuestions: 0, totalCorrect: 0, bestScore: 0, streak: 0, lastQuizDate: null };
+        let selectedExamCategory = 'ALL';
+
+        // Quiz State
+        let activeTrack = null;
+        let currentQIndex = 0;
+        let userAnswers = [];
+        let quizTimerInterval = null;
+        let secondsRemaining = 240;
+
+        // Typing Test State
+        const TYPING_PASSAGE = "Tripura is a vibrant state in Northeast India known for Ujjayanta Palace, Neermahal, and Unakoti. Daily practice in Tripura GK, quantitative aptitude, and accurate typing prepares students to succeed in TPSC, Industries and Commerce, JRBT, SSC CHSL, RRB NTPC, and Tripura Gramin Bank examinations.";
+        let typingTimer = null;
+        let typingTimeLeft = 60;
+        let typingStarted = false;
+
+        // Image Resizer State
+        let loadedSourceImage = null;
+        let resizedDataUrl = null;
+
+        window.onload = function () {
+            loadStats();
+            updateStatsUI();
+            renderHeroCategoryPills();
+            renderExamCategoryTabs();
+            renderExamsDirectory();
+            renderResources();
+            renderQuizTracks();
+            initAgeCalculator();
+            resetTypingTest();
+            switchTab('dashboard');
+        };
+
+        /* =========================================================================
+           6. GLOBAL LANGUAGE TOGGLE & NAVIGATION
+           ========================================================================= */
+        function setGlobalLanguage(lang) {
+            globalLang = lang;
+            const enBtn = document.getElementById('global-en-btn');
+            const bnBtn = document.getElementById('global-bn-btn');
+            if (lang === 'en') {
+                enBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-royal-600 text-white shadow-sm';
+                bnBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy bengali-font';
+            } else {
+                bnBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all bg-royal-600 text-white shadow-sm bengali-font';
+                enBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition-all text-slate-600 hover:text-navy';
+            }
+
+            // Translate UI elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[lang][key]) {
+                    el.textContent = I18N[lang][key];
+                    el.classList.toggle('bengali-font', lang === 'bn');
+                }
+            });
+
+            // Re-render active quiz question if open
+            if (activeTrack && !document.getElementById('quiz-active-screen').classList.contains('hidden')) {
+                renderQuestion();
+            }
+            showToast(lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Language switched to English');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabId;
+                btn.classList.toggle('bg-royal-50', active);
+                btn.classList.toggle('text-royal-700', active);
+                btn.classList.toggle('text-slate-600', !active);
+                btn.classList.toggle('hover:bg-slate-100', !active);
+            });
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabId;
+                btn.classList.toggle('text-royal-600', active);
+                btn.classList.toggle('text-slate-400', !active);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').className = isError
+                ? 'fa-solid fa-circle-exclamation text-rose-400 text-sm'
+                : 'fa-solid fa-circle-check text-emerald-400 text-sm';
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-x-full', 'opacity-0'), 2800);
+        }
+
+        /* =========================================================================
+           7. HOME LIVE SEARCH & CATEGORY PILLS
+           ========================================================================= */
+        function renderHeroCategoryPills() {
+            const counts = {
+                ALL: EXAMS_DATA.length,
+                STATE: EXAMS_DATA.filter(e => e.cat === 'TPSC' || e.cat === 'DEPT').length,
+                SSC: EXAMS_DATA.filter(e => e.cat === 'SSC').length,
+                RRB: EXAMS_DATA.filter(e => e.cat === 'RRB').length,
+                BANK: EXAMS_DATA.filter(e => e.cat === 'BANK').length
+            };
+            const pills = [
+                { label: `All (${counts.ALL})`, action: "jumpToExamCategory('ALL')" },
+                { label: `Tripura State (${counts.STATE})`, action: "jumpToExamCategory('DEPT')" },
+                { label: `TPSC (${EXAMS_DATA.filter(e => e.cat === 'TPSC').length})`, action: "jumpToExamCategory('TPSC')" },
+                { label: `SSC (${counts.SSC})`, action: "jumpToExamCategory('SSC')" },
+                { label: `Railways (${counts.RRB})`, action: "jumpToExamCategory('RRB')" },
+                { label: `Banking (${counts.BANK})`, action: "jumpToExamCategory('BANK')" }
+            ];
+            document.getElementById('hero-category-pills').innerHTML = pills.map(p => `
+                <button onclick="${p.action}" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/15 text-xs font-bold text-white backdrop-blur-sm transition-all">
+                    ${p.label}
+                </button>
+            `).join('');
+        }
+
+        function jumpToExamCategory(cat) {
+            selectedExamCategory = cat;
+            renderExamCategoryTabs();
+            renderExamsDirectory();
+            switchTab('exams');
+        }
+
+        function handleGlobalSearch() {
+            const q = document.getElementById('global-search-input').value.trim().toLowerCase();
+            const box = document.getElementById('global-search-results');
+            if (!q) {
+                box.classList.add('hidden');
+                return;
+            }
+            const examHits = EXAMS_DATA.filter(e => (e.title + e.tag + e.summary).toLowerCase().includes(q)).slice(0, 5);
+            const resHits = RESOURCES_DATA.filter(r => (r.title + r.cat + r.desc).toLowerCase().includes(q)).slice(0, 4);
+
+            if (examHits.length === 0 && resHits.length === 0) {
+                box.innerHTML = `<div class="p-4 text-xs text-slate-500 text-center">No matching exams or resources found for "${q}".</div>`;
+            } else {
+                box.innerHTML = [
+                    ...examHits.map(e => `
+                        <button onclick="openExamModal('${e.id}'); document.getElementById('global-search-results').classList.add('hidden');" class="w-full text-left px-4 py-3 hover:bg-slate-50 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-sm font-bold text-navy">${e.title}</p>
+                                <p class="text-[11px] text-slate-500">${e.tag} • Exam Syllabus & Eligibility</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 shrink-0">Exam</span>
+                        </button>`),
+                    ...resHits.map(r => `
+                        <button onclick="openResourceAction('${r.id}'); document.getElementById('global-search-results').classList.add('hidden');" class="w-full text-left px-4 py-3 hover:bg-slate-50 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-sm font-bold text-navy">${r.title}</p>
+                                <p class="text-[11px] text-slate-500">${r.cat} • ${r.type}</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-royal-50 text-royal-700 shrink-0">Resource</span>
+                        </button>`)
+                ].join('');
+            }
+            box.classList.remove('hidden');
+        }
+
+        /* =========================================================================
+           8. ALL EXAMS DIRECTORY & MODAL
+           ========================================================================= */
+        function renderExamCategoryTabs() {
+            document.getElementById('exam-category-tabs').innerHTML = EXAM_CATEGORIES.map(c => {
+                const active = selectedExamCategory === c.id;
+                const count = c.id === 'ALL' ? EXAMS_DATA.length : EXAMS_DATA.filter(e => e.cat === c.id).length;
+                return `
+                    <button onclick="selectedExamCategory='${c.id}'; renderExamCategoryTabs(); renderExamsDirectory();"
+                        class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition-all border ${active ? 'bg-navy text-white border-navy shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-royal-600'}">
+                        ${c.label} <span class="ml-1 opacity-75">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderExamsDirectory() {
+            const q = document.getElementById('exam-dir-search').value.trim().toLowerCase();
+            const filtered = EXAMS_DATA.filter(e => {
+                const matchCat = selectedExamCategory === 'ALL' || e.cat === selectedExamCategory;
+                const matchQ = !q || (e.title + e.tag + e.summary).toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            const grid = document.getElementById('exam-cards-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">No exams match your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(e => {
+                const isState = e.cat === 'TPSC' || e.cat === 'DEPT';
+                const badgeCls = isState ? 'bg-emerald-50 text-emerald-700' : 'bg-royal-50 text-royal-700';
+                return `
+                    <div onclick="openExamModal('${e.id}')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-royal-600 hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${badgeCls}">${e.tag}</span>
+                                <span class="text-[10px] font-semibold text-slate-400">${isState ? 'Tripura State' : 'Central Govt'}</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-navy mt-2.5 leading-snug">${e.title}</h3>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${e.summary}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-royal-600">
+                            <span>View Full Syllabus & Details</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openExamModal(examId) {
+            const e = EXAMS_DATA.find(x => x.id === examId);
+            if (!e) return;
+
+            document.getElementById('modal-exam-tag').textContent = e.tag;
+            document.getElementById('modal-exam-title').textContent = e.title;
+            document.getElementById('modal-exam-official').href = e.official;
+            document.getElementById('modal-exam-download').onclick = () => downloadExamPlan(e);
+
+            document.getElementById('modal-exam-body').innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1"><i class="fa-solid fa-graduation-cap text-royal-600 mr-1.5"></i>Eligibility</h4>
+                        <p class="text-slate-800 text-xs leading-relaxed">${e.eligibility}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1"><i class="fa-solid fa-cake-candles text-royal-600 mr-1.5"></i>Age Limit</h4>
+                        <p class="text-slate-800 text-xs leading-relaxed">${e.age}</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1"><i class="fa-solid fa-id-card text-amber-600 mr-1.5"></i>PRTC / Domicile & Center Note</h4>
+                    <p class="text-amber-900 text-xs leading-relaxed">${e.prtc}</p>
+                </div>
+                <div>
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1"><i class="fa-solid fa-layer-group text-royal-600 mr-1.5"></i>Exam Pattern</h4>
+                    <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">${e.pattern}</p>
+                </div>
+                <div>
+                    <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2"><i class="fa-solid fa-list-check text-emerald-600 mr-1.5"></i>Key Syllabus Topics</h4>
+                    <ul class="space-y-1.5 text-xs sm:text-sm">
+                        ${e.syllabus.map(t => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i><span>${t}</span></li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            document.getElementById('exam-modal').classList.remove('hidden');
+        }
+
+        function downloadExamPlan(e) {
+            const text = `${e.title.toUpperCase()} — SYLLABUS & PREP PLAN\n${'='.repeat(55)}\nCategory: ${e.tag}\nOfficial Portal: ${e.official}\n\nELIGIBILITY:\n${e.eligibility}\n\nAGE LIMIT:\n${e.age}\n\nPRTC / DOMICILE NOTE:\n${e.prtc}\n\nEXAM PATTERN:\n${e.pattern}\n\nKEY SYLLABUS TOPICS:\n${e.syllabus.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n30-DAY QUICK PREP STRATEGY:\n- Days 1-15: Cover core syllabus topics & NCERT/Tripura GK basics.\n- Days 16-25: Solve last 5 years PYQs & revise weak areas.\n- Days 26-30: Take daily timed mock quizzes & typing/revision drills.\n\nDownloaded free from TripuraExam Hub.`;
+            triggerTextDownload(text, `${e.id}_syllabus_prep_plan.txt`);
+            showToast(`Downloaded ${e.title} Prep Plan!`);
+        }
+
+        /* =========================================================================
+           9. STUDY RESOURCES & PYQ VAULT
+           ========================================================================= */
+        function renderResources() {
+            const q = document.getElementById('res-search').value.trim().toLowerCase();
+            const cat = document.getElementById('res-filter-cat').value;
+            const type = document.getElementById('res-filter-type').value;
+
+            const filtered = RESOURCES_DATA.filter(r => {
+                const matchQ = !q || (r.title + r.desc + r.cat + r.type).toLowerCase().includes(q);
+                const matchCat = cat === 'ALL' || r.cat === cat;
+                const matchType = type === 'ALL' || r.type === type;
+                return matchQ && matchCat && matchType;
+            });
+
+            const grid = document.getElementById('resources-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">No resources found. Try clearing filters.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(r => {
+                const isPortal = r.type === 'Official Portals';
+                return `
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-royal-50 text-royal-700 text-[10px] font-bold">${r.cat}</span>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase">${r.type}</span>
+                            </div>
+                            <h4 class="font-bold text-navy text-base leading-snug">${r.title}</h4>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${r.desc}</p>
+                        </div>
+                        ${isPortal ? `
+                            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-navy hover:bg-royal-600 text-white font-bold text-xs transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Official Portal
+                            </a>
+                        ` : `
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="openResourceModal('${r.id}')" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-eye"></i> Read
+                                </button>
+                                <button onclick="downloadResource('${r.id}')" class="py-2 rounded-xl bg-royal-600 hover:bg-royal-700 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-download"></i> Download
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openResourceAction(id) {
+            const r = RESOURCES_DATA.find(x => x.id === id);
+            if (!r) return;
+            if (r.url) window.open(r.url, '_blank', 'noopener,noreferrer');
+            else openResourceModal(id);
+        }
+
+        function openResourceModal(id) {
+            const r = RESOURCES_DATA.find(x => x.id === id);
+            if (!r) return;
+            document.getElementById('modal-res-tag').textContent = `${r.cat} • ${r.type}`;
+            document.getElementById('modal-res-title').textContent = r.title;
+            document.getElementById('modal-res-content').textContent = r.content;
+            document.getElementById('modal-res-download').onclick = () => downloadResource(id);
+            document.getElementById('resource-modal').classList.remove('hidden');
+        }
+
+        function downloadResource(id) {
+            const r = RESOURCES_DATA.find(x => x.id === id);
+            if (!r || !r.content) return;
+            triggerTextDownload(r.content + "\n\n— Downloaded free from TripuraExam Hub", `${r.id}_${r.title.slice(0, 25).replace(/[^a-z0-9]/gi, '_')}.txt`);
+            showToast(`Downloaded "${r.title}"`);
+        }
+
+        function triggerTextDownload(content, filename) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        /* =========================================================================
+           10. 4-TRACK BILINGUAL MOCK QUIZ ARENA
+           ========================================================================= */
+        function renderQuizTracks() {
+            const colorMap = {
+                emerald: 'bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600',
+                royal: 'bg-royal-50 text-royal-600 group-hover:bg-royal-600',
+                amber: 'bg-amber-50 text-amber-600 group-hover:bg-amber-600',
+                purple: 'bg-purple-50 text-purple-600 group-hover:bg-purple-600'
+            };
+            document.getElementById('quiz-track-screen').innerHTML = QUIZ_TRACKS.map(t => `
+                <div onclick="startTrackQuiz('${t.id}')" class="cursor-pointer group bg-white p-6 rounded-2xl border border-slate-200 hover:border-royal-600 hover:shadow-md transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0 transition-colors group-hover:text-white ${colorMap[t.color]}">
+                        <i class="fa-solid ${t.icon}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-extrabold text-navy text-base">${t.title}</h3>
+                        <p class="text-xs text-slate-500 mt-1">${t.subtitle}</p>
+                        <div class="mt-3 flex items-center gap-3 text-xs font-bold text-royal-600">
+                            <span>${t.questions.length} Bilingual MCQs</span>
+                            <span>• 04:00 Mins</span>
+                            <span class="ml-auto">Start →</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startTrackQuiz(trackId) {
+            activeTrack = QUIZ_TRACKS.find(t => t.id === trackId);
+            if (!activeTrack) return;
+            currentQIndex = 0;
+            userAnswers = new Array(activeTrack.questions.length).fill(null);
+            secondsRemaining = 240;
+
+            document.getElementById('quiz-track-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+            document.getElementById('q-total-num').textContent = activeTrack.questions.length;
+
+            clearInterval(quizTimerInterval);
+            updateQuizTimerDisplay();
+            quizTimerInterval = setInterval(() => {
+                secondsRemaining--;
+                updateQuizTimerDisplay();
+                if (secondsRemaining <= 0) finishQuiz();
+            }, 1000);
+
+            renderQuestion();
+        }
+
+        function retryCurrentTrack() {
+            if (activeTrack) startTrackQuiz(activeTrack.id);
+        }
+
+        function exitQuizToTracks() {
+            clearInterval(quizTimerInterval);
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-track-screen').classList.remove('hidden');
+        }
+
+        function updateQuizTimerDisplay() {
+            const m = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+            const s = String(secondsRemaining % 60).padStart(2, '0');
+            document.getElementById('quiz-timer').textContent = `${m}:${s}`;
+        }
+
+        function renderQuestion() {
+            const qObj = activeTrack.questions[currentQIndex];
+            const content = qObj[globalLang];
+            const selected = userAnswers[currentQIndex];
+            const total = activeTrack.questions.length;
+
+            document.getElementById('q-current-num').textContent = currentQIndex + 1;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQIndex + 1) / total) * 100}%`;
+            document.getElementById('q-category-badge').textContent = activeTrack.title;
+
+            const qText = document.getElementById('q-text');
+            qText.textContent = `${currentQIndex + 1}. ${content.q}`;
+            qText.className = `text-lg sm:text-xl font-bold text-navy leading-snug mb-5 ${globalLang === 'bn' ? 'bengali-font' : ''}`;
+
+            document.getElementById('quiz-palette').innerHTML = activeTrack.questions.map((_, idx) => {
+                let cls = 'bg-slate-100 text-slate-600 border-slate-200';
+                if (idx === currentQIndex) cls = 'bg-royal-600 text-white border-royal-600';
+                else if (userAnswers[idx] !== null) {
+                    cls = userAnswers[idx] === activeTrack.questions[idx].answer
+                        ? 'bg-emerald-100 text-emerald-700 border-emerald-300'
+                        : 'bg-rose-100 text-rose-700 border-rose-300';
+                }
+                return `<button onclick="currentQIndex=${idx}; renderQuestion();" class="w-7 h-7 rounded-lg border text-xs font-bold ${cls}">${idx + 1}</button>`;
+            }).join('');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('q-options').innerHTML = content.options.map((opt, idx) => {
+                let style = 'border-slate-200 hover:border-royal-600 hover:bg-royal-50/40 text-slate-800';
+                let icon = '';
+                if (selected !== null) {
+                    if (idx === qObj.answer) {
+                        style = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+                        icon = '<i class="fa-solid fa-circle-check text-emerald-600 ml-auto"></i>';
+                    } else if (idx === selected) {
+                        style = 'border-rose-400 bg-rose-50 text-rose-900';
+                        icon = '<i class="fa-solid fa-circle-xmark text-rose-500 ml-auto"></i>';
+                    } else {
+                        style = 'border-slate-200 opacity-60 text-slate-500';
+                    }
+                }
+                return `
+                    <button onclick="selectOption(${idx})" ${selected !== null ? 'disabled' : ''}
+                        class="w-full text-left p-3.5 rounded-xl border-2 transition-all flex items-center gap-3 ${style} ${globalLang === 'bn' ? 'bengali-font' : ''}">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-extrabold shrink-0 text-slate-700">${letters[idx]}</span>
+                        <span class="text-sm sm:text-base">${opt}</span>
+                        ${icon}
+                    </button>`;
+            }).join('');
+
+            const expBox = document.getElementById('q-explanation-box');
+            const expText = document.getElementById('q-explanation-text');
+            if (selected !== null) {
+                expBox.classList.remove('hidden');
+                expText.textContent = content.exp;
+                expText.className = `leading-relaxed ${globalLang === 'bn' ? 'bengali-font' : ''}`;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            document.getElementById('btn-prev-q').disabled = currentQIndex === 0;
+            document.getElementById('btn-next-q').classList.toggle('hidden', currentQIndex === total - 1);
+            document.getElementById('btn-finish-q').classList.toggle('hidden', currentQIndex !== total - 1);
+        }
+
+        function selectOption(idx) {
+            if (userAnswers[currentQIndex] !== null) return;
+            userAnswers[currentQIndex] = idx;
+            renderQuestion();
+        }
+
+        function prevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderQuestion(); } }
+        function nextQuestion() { if (currentQIndex < activeTrack.questions.length - 1) { currentQIndex++; renderQuestion(); } }
+
+        function finishQuiz() {
+            clearInterval(quizTimerInterval);
+            let correct = 0;
+            activeTrack.questions.forEach((q, idx) => { if (userAnswers[idx] === q.answer) correct++; });
+            const total = activeTrack.questions.length;
+            const acc = Math.round((correct / total) * 100);
+            const spent = 240 - secondsRemaining;
+            const m = String(Math.floor(spent / 60)).padStart(2, '0');
+            const s = String(spent % 60).padStart(2, '0');
+
+            userStats.quizzesTaken += 1;
+            userStats.totalQuestions += total;
+            userStats.totalCorrect += correct;
+            if (correct > userStats.bestScore) userStats.bestScore = correct;
+            const today = new Date().toISOString().split('T')[0];
+            if (userStats.lastQuizDate !== today) {
+                userStats.streak += 1;
+                userStats.lastQuizDate = today;
+            }
+            saveStats();
+
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+            document.getElementById('res-score').textContent = `${correct}/${total}`;
+            document.getElementById('res-accuracy').textContent = `${acc}%`;
+            document.getElementById('res-time').textContent = `${m}:${s}`;
+            document.getElementById('result-message').textContent =
+                acc >= 80 ? 'Excellent score! You are exam-ready for this track.' :
+                acc >= 50 ? 'Good attempt! Review the explanations to boost accuracy.' :
+                'Keep practicing! Check the Resources & PYQs tab to strengthen basics.';
+            showToast(`Saved! You scored ${correct}/${total}.`);
+        }
+
+        /* =========================================================================
+           11. LOCALSTORAGE STATS
+           ========================================================================= */
+        function loadStats() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) userStats = { ...userStats, ...JSON.parse(saved) };
+            } catch (e) {}
+        }
+
+        function saveStats() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userStats)); } catch (e) {}
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            const acc = userStats.totalQuestions > 0 ? Math.round((userStats.totalCorrect / userStats.totalQuestions) * 100) : 0;
+            document.getElementById('stat-quizzes').textContent = userStats.quizzesTaken;
+            document.getElementById('stat-best').textContent = `${userStats.bestScore}/6`;
+            document.getElementById('stat-accuracy').textContent = `${acc}%`;
+            document.getElementById('stat-streak').textContent = `${userStats.streak} Days`;
+            document.getElementById('header-streak').textContent = userStats.streak;
+        }
+
+        function resetUserStats() {
+            userStats = { quizzesTaken: 0, totalQuestions: 0, totalCorrect: 0, bestScore: 0, streak: 0, lastQuizDate: null };
+            saveStats();
+            showToast('Study progress reset.');
+        }
+
+        /* =========================================================================
+           12. TOOL 1: EXAM AGE CALCULATOR
+           ========================================================================= */
+        function initAgeCalculator() {
+            document.getElementById('calc-cutoff').value = new Date().toISOString().split('T')[0];
+        }
+
+        function calculateExamAge() {
+            const dobVal = document.getElementById('calc-dob').value;
+            const cutVal = document.getElementById('calc-cutoff').value;
+            if (!dobVal || !cutVal) return showToast('Select both dates first.', true);
+
+            const dob = new Date(dobVal);
+            const cut = new Date(cutVal);
+            if (dob > cut) return showToast('DOB cannot be after cut-off date.', true);
+
+            let years = cut.getFullYear() - dob.getFullYear();
+            let months = cut.getMonth() - dob.getMonth();
+            let days = cut.getDate() - dob.getDate();
+            if (days < 0) {
+                months--;
+                days += new Date(cut.getFullYear(), cut.getMonth(), 0).getDate();
+            }
+            if (months < 0) { years--; months += 12; }
+
+            const [maxAgeStr, label] = document.getElementById('calc-category').value.split('|');
+            const maxAge = parseInt(maxAgeStr, 10);
+            const eligible = years >= 18 && (years < maxAge || (years === maxAge && months === 0 && days === 0));
+
+            document.getElementById('age-exact-text').textContent = `${years} Years, ${months} Months, ${days} Days`;
+            const badge = document.getElementById('age-status-badge');
+            badge.className = eligible
+                ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800'
+                : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800';
+            badge.innerHTML = eligible
+                ? `<i class="fa-solid fa-circle-check"></i> Eligible for ${label} (18–${maxAge} yrs)`
+                : `<i class="fa-solid fa-circle-xmark"></i> Outside ${label} (18–${maxAge} yrs) bracket`;
+            document.getElementById('age-result-box').classList.remove('hidden');
+        }
+
+        /* =========================================================================
+           13. TOOL 2: 60-SECOND TYPING SPEED TEST
+           ========================================================================= */
+        function resetTypingTest() {
+            clearInterval(typingTimer);
+            typingTimeLeft = 60;
+            typingStarted = false;
+            const input = document.getElementById('typing-input');
+            input.value = '';
+            input.disabled = false;
+            document.getElementById('type-timer').textContent = '60s';
+            document.getElementById('type-wpm').textContent = '0';
+            document.getElementById('type-acc').textContent = '100%';
+            document.getElementById('type-err').textContent = '0';
+            renderTypingPassage('');
+        }
+
+        function renderTypingPassage(typed) {
+            let html = '';
+            for (let i = 0; i < TYPING_PASSAGE.length; i++) {
+                const ch = TYPING_PASSAGE[i];
+                if (i < typed.length) {
+                    html += typed[i] === ch
+                        ? `<span class="text-emerald-600 font-semibold">${ch}</span>`
+                        : `<span class="bg-rose-200 text-rose-800 rounded-sm">${ch}</span>`;
+                } else if (i === typed.length) {
+                    html += `<span class="underline decoration-2 decoration-royal-600 text-navy font-bold">${ch}</span>`;
+                } else {
+                    html += `<span>${ch}</span>`;
+                }
+            }
+            document.getElementById('typing-passage-display').innerHTML = html;
+        }
+
+        function handleTypingInput() {
+            const input = document.getElementById('typing-input');
+            const typed = input.value;
+            if (!typingStarted && typed.length > 0) {
+                typingStarted = true;
+                typingTimer = setInterval(() => {
+                    typingTimeLeft--;
+                    document.getElementById('type-timer').textContent = `${typingTimeLeft}s`;
+                    updateTypingMetrics(input.value);
+                    if (typingTimeLeft <= 0) {
+                        clearInterval(typingTimer);
+                        input.disabled = true;
+                        showToast('Time up! Check your WPM & Accuracy.');
+                    }
+                }, 1000);
+            }
+            renderTypingPassage(typed);
+            updateTypingMetrics(typed);
+            if (typed.length >= TYPING_PASSAGE.length) {
+                clearInterval(typingTimer);
+                input.disabled = true;
+                showToast('Passage completed!');
+            }
+        }
+
+        function updateTypingMetrics(typed) {
+            let errors = 0;
+            for (let i = 0; i < typed.length; i++) {
+                if (typed[i] !== TYPING_PASSAGE[i]) errors++;
+            }
+            const mins = Math.max((60 - typingTimeLeft) / 60, 1 / 60);
+            const wpm = Math.round((typed.length / 5) / mins);
+            const acc = typed.length > 0 ? Math.max(0, Math.round(((typed.length - errors) / typed.length) * 100)) : 100;
+            document.getElementById('type-wpm').textContent = wpm;
+            document.getElementById('type-acc').textContent = `${acc}%`;
+            document.getElementById('type-err').textContent = errors;
+        }
+
+        /* =========================================================================
+           14. TOOL 3: CLIENT-SIDE PHOTO & SIGNATURE KB RESIZER (HTML5 CANVAS)
+           ========================================================================= */
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    loadedSourceImage = img;
+                    document.getElementById('resizer-placeholder').classList.add('hidden');
+                    document.getElementById('resizer-preview-box').classList.remove('hidden');
+                    processResizedImage();
+                    showToast('Image loaded! Adjust preset or quality slider.');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyResizerPreset(w, h, q, label) {
+            document.getElementById('resizer-width').value = w;
+            document.getElementById('resizer-height').value = h;
+            document.getElementById('resizer-quality').value = Math.round(q * 100);
+            processResizedImage();
+            showToast(`Preset applied: ${label}`);
+        }
+
+        function processResizedImage() {
+            const qVal = parseInt(document.getElementById('resizer-quality').value, 10) || 80;
+            document.getElementById('resizer-quality-val').textContent = `${qVal}%`;
+            if (!loadedSourceImage) return;
+
+            const w = Math.max(30, parseInt(document.getElementById('resizer-width').value, 10) || 200);
+            const h = Math.max(30, parseInt(document.getElementById('resizer-height').value, 10) || 230);
+
+            const canvas = document.getElementById('resizer-canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            // White background for transparent PNGs converted to JPG
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(loadedSourceImage, 0, 0, w, h);
+
+            resizedDataUrl = canvas.toDataURL('image/jpeg', qVal / 100);
+            const approxBytes = Math.round((resizedDataUrl.length - 'data:image/jpeg;base64,'.length) * 0.75);
+            const kb = (approxBytes / 1024).toFixed(1);
+
+            document.getElementById('resizer-preview-img').src = resizedDataUrl;
+            document.getElementById('resizer-dim-badge').textContent = `${w} × ${h} px`;
+            document.getElementById('resizer-kb-badge').textContent = `${kb} KB`;
+        }
+
+        function downloadResizedImage() {
+            if (!resizedDataUrl) return showToast('Please upload an image first.', true);
+            const a = document.createElement('a');
+            a.href = resizedDataUrl;
+            a.download = `TripuraExamHub_resized_${Date.now()}.jpg`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('Resized JPG downloaded!');
+        }
+    </script>
+</body>
+</html>
